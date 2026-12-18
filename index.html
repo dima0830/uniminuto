@@ -14,6 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#1e3a2c" />
+<link rel="preload" as="image" href="img/fondo-arbol.webp" />
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,7 +52,7 @@
   /* ===== fondo: árbol desenfocado con luces (CSS; o imagen en CONFIG.fondo) ===== */
   .fondo { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: 0; background:
       radial-gradient(80% 55% at 50% 30%, #2f5a43 0%, #1f3e2e 45%, #14281d 100%); }
-  .fondo.con-imagen { background-size: cover; background-position: center; }
+  .fondo.con-imagen, .fondo { background: #0d1b12 url(img/fondo-arbol.webp) center / cover; }
   /* velo oscuro para que el texto se lea sobre el árbol */
   .fondo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 60% at 50% 50%, rgba(10,22,14,.78), rgba(10,22,14,.45)); }
   .luces { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -77,7 +78,7 @@
   .entrada.fuera { opacity: 0; pointer-events: none; }
   .entrada .contenido { position: relative; z-index: 2; width: min(100%, 480px); padding: 0 24px; text-align: center; }
   .entrada .para-quien { color: var(--oro-claro); letter-spacing: .24em; line-height: 1.8; text-wrap: balance; max-width: 300px; margin: 0 auto; }
-  .entrada .invitado { margin-top: 10px; font: 500 2.1rem/1.15 var(--serif); color: #fff8e8; text-wrap: balance; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
+  .entrada .invitado { margin: 0 0 18px; font: 500 2.1rem/1.15 var(--serif); color: #fff8e8; text-wrap: balance; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
   .entrada .pista { margin-top: 30px; font: italic 500 1.15rem var(--serif); color: var(--oro-claro); opacity: .9; animation: latido 2.4s ease-in-out infinite; }
   @keyframes latido { 50% { opacity: .45; } }
   .abrir { margin-top: 14px; padding: 13px 30px; border: 1px solid var(--oro-claro); border-radius: 999px; background: rgba(255,248,232,.08); color: #fff8e8; font: 600 .78rem var(--sans); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px); }
@@ -123,15 +124,15 @@
   .entrada.simple { background: #0d1b12 url(img/fondo-arbol.webp) center / cover; }
   .entrada.simple::before { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 60% at 50% 50%, rgba(10,22,14,.78), rgba(10,22,14,.42)); }
   .guirnalda-entrada, .lema-entrada, .anio-entrada { display: none; }
-  .entrada.simple .guirnalda-entrada { display: block; position: absolute; z-index: 1; top: -14px; left: 50%; translate: -50% 0; width: max(165%, 640px); max-width: none; height: auto; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); }
+  .entrada.simple .guirnalda-entrada { display: block; position: absolute; z-index: 1; top: -14px; left: 50%; translate: -50% 0; width: clamp(640px, 165%, 980px); max-width: none; height: auto; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); }
   .entrada.simple .sobre, .entrada.simple .pista { display: none; }
-  .entrada.simple .lema-entrada { display: block; margin-top: 30px; font: 400 2.7rem/1 var(--script); color: #fff8e8; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .entrada.simple .lema-entrada { display: block; margin-top: 12px; font: 400 2.7rem/1 var(--script); color: #fff8e8; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
   .entrada.simple .anio-entrada { display: block; margin-top: 4px; font: 600 4.6rem/1 var(--serif); }
   .entrada.simple .abrir { margin-top: 30px; }
   .chispa-oro { position: absolute; z-index: 3; width: var(--t, 6px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle, #fffbe8 0%, #f3d98c 35%, rgba(201,161,74,0) 70%); animation: estallar var(--d, 1.4s) cubic-bezier(.15,.7,.3,1) forwards; }
   @keyframes estallar { 0% { transform: translate(0, 0) scale(.4); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; } }
-  .entrada .para-quien, .entrada .invitado { transition: opacity .5s; }
+  .entrada:not(.simple) .para-quien, .entrada:not(.simple) .invitado { transition: opacity .5s; }
   .entrada.abriendo .para-quien, .entrada.abriendo .invitado { opacity: 0; }
 
   /* ===== PORTADA ===== */
@@ -230,8 +231,8 @@
 <div class="entrada" id="entrada">
   <img class="guirnalda-entrada" src="img/guirnalda.webp" alt="" aria-hidden="true" width="1736" height="326" />
   <div class="contenido">
-    <p class="etiqueta para-quien" id="saludo-entrada">Publicenter tiene el gusto de invitarte</p>
     <p class="invitado" id="invitado" hidden></p>
+    <p class="etiqueta para-quien" id="saludo-entrada">Publicenter tiene el gusto de invitarte a su</p>
     <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir el sobre">
       <div class="cuerpo"></div>
       <div class="carta"><span>Cena de fin de año</span></div>
@@ -383,7 +384,9 @@
   }
   const invitado = nombreDelEnlace();
   if (invitado) {
-    document.getElementById("saludo-entrada").textContent = "Publicenter tiene el gusto de invitarte";
+    // "y Esposa" o dos personas: se habla en plural
+    const varios = / y /i.test(invitado);
+    document.getElementById("saludo-entrada").textContent = `Publicenter tiene el gusto de ${varios ? "invitarlos" : "invitarte"} a su`;
     const el = document.getElementById("invitado");
     el.textContent = invitado; el.hidden = false;
     document.getElementById("nombre-portada").textContent = invitado;
