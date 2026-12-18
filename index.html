@@ -49,7 +49,7 @@
   [hidden] { display: none !important; }
 
   /* ===== fondo: árbol desenfocado con luces (CSS; o imagen en CONFIG.fondo) ===== */
-  .fondo { position: fixed; inset: 0; z-index: 0; background:
+  .fondo { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: 0; background:
       radial-gradient(80% 55% at 50% 30%, #2f5a43 0%, #1f3e2e 45%, #14281d 100%); }
   .fondo.con-imagen { background-size: cover; background-position: center; }
   /* velo oscuro para que el texto se lea sobre el árbol */
@@ -73,7 +73,7 @@
   .guirnalda { position: absolute; left: 50%; translate: -50% 0; width: 165%; max-width: none; height: auto; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); pointer-events: none; z-index: 2; }
 
   /* ===== ENTRADA: el sobre verde con cinta dorada ===== */
-  .entrada { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; transition: opacity 1s ease; }
+  .entrada { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: 50; display: grid; place-items: center; overflow: hidden; transition: opacity 1s ease; }
   .entrada.fuera { opacity: 0; pointer-events: none; }
   .entrada .contenido { position: relative; z-index: 2; width: min(100%, 480px); padding: 0 24px; text-align: center; }
   .entrada .para-quien { color: var(--oro-claro); letter-spacing: .24em; line-height: 1.8; text-wrap: balance; max-width: 300px; margin: 0 auto; }
