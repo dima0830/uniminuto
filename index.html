@@ -209,8 +209,8 @@
   @keyframes mecer { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(.7deg) translateY(2px); } }
   .cierre .guirnalda:not(.cuelga) { opacity: 0; }
   /* fondo con el árbol: acercamiento muy lento */
-  .fondo.con-imagen, .entrada.simple { animation: respirar 26s ease-in-out infinite alternate; }
-  @keyframes respirar { from { background-size: 100% auto, cover; } }
+  .fondo.con-imagen { animation: respirar 26s ease-in-out infinite alternate; }
+  @keyframes respirar { from { transform: scale(1); } to { transform: scale(1.08); } }
   body.captura *, body.captura *::before, body.captura *::after { animation: none !important; transition: none !important; }
   body.captura .cierre .guirnalda { opacity: 1; }
   body.captura .pieza { opacity: 1 !important; translate: 0 0 !important; scale: 1 !important; filter: none !important; clip-path: none !important; }
