@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#1e3a2c" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='5' width='20' height='14' rx='2' fill='%23234536'/%3E%3Cpath d='M2 12h20' stroke='%23d9b45a' stroke-width='2.4'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -69,6 +69,7 @@
   /* bloques de texto directo sobre el árbol (sin cajas) */
   .papel { position: relative; padding: 24px 10px; }
   /* guirnalda (imagen del usuario, sin fondo) */
+  html, body { overflow-x: clip; }
   .guirnalda { position: absolute; left: 50%; translate: -50% 0; width: 165%; max-width: none; height: auto; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); pointer-events: none; z-index: 2; }
 
   /* ===== ENTRADA: el sobre verde con cinta dorada ===== */
@@ -186,10 +187,39 @@
   .revelar { opacity: 0; translate: 0 20px; transition: opacity 1s ease, translate 1s ease; }
   .revelar.visible { opacity: 1; translate: 0 0; }
 
+
+  /* ---------- animación: cada pieza entra por separado, en cascada ---------- */
+  .preparando .pieza { transition: none !important; }
+  .revelar.con-piezas { opacity: 1; translate: 0 0; transition: none; }
+  .pieza { opacity: 0; translate: 0 22px; filter: blur(6px); transition: opacity .9s ease, translate .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; transition-delay: var(--d, 0s); }
+  .visible .pieza, .pieza.visible { opacity: 1; translate: 0 0; filter: blur(0); }
+  /* 2026: crece desde lejos */
+  .pieza.crece { translate: 0 0; scale: .6; transition-property: opacity, scale, filter; transition-duration: 1.3s; transition-timing-function: cubic-bezier(.2,.8,.2,1); }
+  .visible .pieza.crece, .pieza.crece.visible { scale: 1; }
+  /* "se iluminó contigo": se escribe de izquierda a derecha */
+  .pieza.escribe { translate: 0 0; filter: none; clip-path: inset(-20% 100% -20% 0); transition: opacity .3s ease, clip-path 1.8s cubic-bezier(.45,.05,.3,1); transition-delay: var(--d, 0s); }
+  .visible .pieza.escribe, .pieza.escribe.visible { clip-path: inset(-20% -5% -20% 0); }
+  /* logo de Publicenter: pequeño salto */
+  .pieza.salta { translate: 0 0; scale: .8; transition-property: opacity, scale, filter; transition-timing-function: ease, cubic-bezier(.34,1.56,.64,1), ease; }
+  .visible .pieza.salta, .pieza.salta.visible { scale: 1; }
+  /* guirnalda: baja con rebote y luego se mece como colgada */
+  .guirnalda, .entrada.simple .guirnalda-entrada { transform-origin: 50% 0; }
+  .cuelga { animation: bajar 1.4s cubic-bezier(.34,1.4,.5,1) both, mecer 7s ease-in-out 1.4s infinite; animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.4s); }
+  @keyframes bajar { from { opacity: 0; transform: translateY(-70%) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+  @keyframes mecer { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(.7deg) translateY(2px); } }
+  .cierre .guirnalda:not(.cuelga) { opacity: 0; }
+  /* fondo con el árbol: acercamiento muy lento */
+  .fondo.con-imagen, .entrada.simple { animation: respirar 26s ease-in-out infinite alternate; }
+  @keyframes respirar { from { background-size: 100% auto, cover; } }
+  body.captura *, body.captura *::before, body.captura *::after { animation: none !important; transition: none !important; }
+  body.captura .cierre .guirnalda { opacity: 1; }
+  body.captura .pieza { opacity: 1 !important; translate: 0 0 !important; scale: 1 !important; filter: none !important; clip-path: none !important; }
+
   @media (max-width: 360px) { .anio { font-size: 5.2rem; } .sobre { width: 270px; height: 180px; } .sobre .carta { height: 160px; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-    .revelar { opacity: 1; translate: 0 0; }
+    .revelar, .pieza { opacity: 1 !important; translate: 0 0 !important; scale: 1 !important; filter: none !important; clip-path: none !important; }
+    .cierre .guirnalda { opacity: 1; }
   }
 </style>
 </head>
@@ -424,6 +454,28 @@
   contar();
   setInterval(contar, 1000);
 
+
+  /* ---------- animación en cascada ---------- */
+  function prepararPiezas(bloque, inicio = 0, paso = 0.16) {
+    let piezas = [...bloque.children];
+    // bloques con hijos que conviene animar uno por uno
+    piezas = piezas.flatMap((e) => e.matches(".reloj, .invita, .para, .botones") ? [...e.children] : [e]);
+    if (bloque.matches(".reloj")) piezas = [...bloque.children];
+    let i = 0;
+    piezas.forEach((e) => {
+      e.classList.add("pieza");
+      if (e.hidden || getComputedStyle(e).display === "none") return; // no cuenta en la cascada
+      if (e.matches(".anio, .anio-entrada")) e.classList.add("crece");
+      if (e.matches(".frase, .lema-entrada")) e.classList.add("escribe");
+      if (e.matches(".logo-publi")) e.classList.add("salta");
+      e.style.setProperty("--d", (inicio + i++ * paso).toFixed(2) + "s");
+    });
+    bloque.classList.add("con-piezas", "preparando");
+    void bloque.offsetWidth; // ocultar al instante, sin transición
+    bloque.classList.remove("preparando");
+  }
+  document.querySelectorAll(".tarjeta .revelar").forEach((b) => prepararPiezas(b, 0.1));
+
   /* ---------- abrir la invitación ---------- */
   const entrada = document.getElementById("entrada");
   const sobre = document.getElementById("sobre");
@@ -434,7 +486,10 @@
     document.body.classList.remove("cerrada");
     setTimeout(() => entrada.remove(), 1100);
     document.querySelectorAll(".revelar").forEach((e) => observador.observe(e));
+    document.querySelector(".portada .guirnalda").classList.add("cuelga");
+    observaGuirnalda.observe(document.querySelector(".cierre .guirnalda"));
   }
+  const observaGuirnalda = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("cuelga"), observaGuirnalda.unobserve(e.target))), { threshold: 0.2 });
   function abrir() {
     if (abierta) return;
     abierta = true;
@@ -461,8 +516,12 @@
   const hayEscena = !CONFIG.entradaSimple && !!(CONFIG.escena && CONFIG.escena.cerrada && CONFIG.escena.abierta);
   if (CONFIG.entradaSimple) {
     entrada.classList.add("simple");
+    entrada.querySelector(".guirnalda-entrada").classList.add("cuelga");
+    const cont = entrada.querySelector(".contenido");
     document.getElementById("abrir").hidden = false;
     document.getElementById("pista").hidden = true;
+    prepararPiezas(cont, 0.5, 0.22);
+    setTimeout(() => cont.classList.add("visible"), 60);
   }
   let puntoLazo = () => [0, 0];
   if (hayEscena) {
@@ -514,6 +573,7 @@
   document.getElementById("abrir").addEventListener("click", abrir);
 
   if (location.hash === "#captura") { // para revisar la tarjeta completa en una sola imagen
+    document.body.classList.add("captura");
     entrada.remove();
     document.body.classList.remove("cerrada");
     document.querySelectorAll(".revelar").forEach((e) => { e.style.transition = "none"; e.classList.add("visible"); });
