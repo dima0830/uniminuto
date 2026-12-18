@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Cena de fin de año 2026 · Te invitamos ✨</title>
+<meta name="description" content="Cena de fin de año: lunes 21 de diciembre, 7:00 p. m., Restaurante Cielo &amp; Sazón." />
+<meta property="og:title" content="Cena de fin de año 2026 ✨" />
+<meta property="og:description" content="Lunes 21 de diciembre · 7:00 p. m. · Restaurante Cielo & Sazón" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://dima0830.github.io/uniminuto/" />
+<meta property="og:image" content="https://dima0830.github.io/uniminuto/img/vista-previa.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#1e3a2c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='5' width='20' height='14' rx='2' fill='%23234536'/%3E%3Cpath d='M2 12h20' stroke='%23d9b45a' stroke-width='2.4'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /*
+    INVITACIÓN · Cena de fin de año 2026 (invita Publicenter del Llano · con UNIMINUTO)
+    Estilo de la referencia del usuario: cascanueces, sobre verde con cinta dorada, árbol con luces doradas.
+    Todo lo que cambia está en CONFIG (abajo, en el <script>).
+  */
+  :root {
+    --crema: #f6efe3;
+    --papel: #fffdf8;
+    --verde: #234536;
+    --verde-oscuro: #17301f;
+    --verde-tinta: #2b4a3a;
+    --oro: #c9a14a;
+    --oro-claro: #ecd59a;
+    --rojo: #a3262a;
+    --tinta: #3b3a33;
+    --tinta-suave: #6f6a5c;
+    --brillo-oro: linear-gradient(110deg, #9c7424 0%, #e7cf86 28%, #fff4cf 42%, #d2ab52 58%, #8e6516 100%);
+    --script: "Pinyon Script", cursive;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Montserrat", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--tinta); background: var(--verde-oscuro); -webkit-font-smoothing: antialiased; }
+  body.cerrada { overflow: hidden; }
+  body { overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  /* ===== fondo: árbol desenfocado con luces (CSS; o imagen en CONFIG.fondo) ===== */
+  .fondo { position: fixed; inset: 0; z-index: 0; background:
+      radial-gradient(80% 55% at 50% 30%, #2f5a43 0%, #1f3e2e 45%, #14281d 100%); }
+  .fondo.con-imagen { background-size: cover; background-position: center; }
+  /* velo oscuro para que el texto se lea sobre el árbol */
+  .fondo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 60% at 50% 50%, rgba(10,22,14,.78), rgba(10,22,14,.45)); }
+  .luces { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .luz { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,150,.95) 0%, rgba(240,190,90,.55) 40%, rgba(240,190,90,0) 70%);
+    filter: blur(var(--b, 2px)); opacity: var(--o, .7); animation: titilar var(--d, 4s) ease-in-out infinite; }
+  @keyframes titilar { 50% { opacity: calc(var(--o, .7) * .45); } }
+
+  .tarjeta { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 16px; }
+  section { position: relative; text-align: center; }
+  .etiqueta { font: 600 .68rem var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--verde); }
+  .oro { background: var(--brillo-oro); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: reflejo 6s linear infinite; }
+  @keyframes reflejo { to { background-position: -200% 0; } }
+
+  /* papel de la invitación, con doble filete dorado */
+  /* bloques de texto directo sobre el árbol (sin cajas) */
+  .papel { position: relative; padding: 24px 10px; }
+  /* guirnalda (imagen del usuario, sin fondo) */
+  .guirnalda { position: absolute; left: -56px; right: -56px; width: calc(100% + 112px); max-width: none; height: auto; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); pointer-events: none; z-index: 2; }
+
+  /* ===== ENTRADA: el sobre verde con cinta dorada ===== */
+  .entrada { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; transition: opacity 1s ease; }
+  .entrada.fuera { opacity: 0; pointer-events: none; }
+  .entrada .contenido { position: relative; z-index: 2; width: min(100%, 480px); padding: 0 24px; text-align: center; }
+  .entrada .para-quien { color: var(--oro-claro); }
+  .entrada .invitado { margin-top: 10px; font: 500 2.1rem/1.15 var(--serif); color: #fff8e8; text-wrap: balance; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
+  .entrada .pista { margin-top: 30px; font: italic 500 1.15rem var(--serif); color: var(--oro-claro); opacity: .9; animation: latido 2.4s ease-in-out infinite; }
+  @keyframes latido { 50% { opacity: .45; } }
+  .abrir { margin-top: 14px; padding: 13px 30px; border: 1px solid var(--oro-claro); border-radius: 999px; background: rgba(255,248,232,.08); color: #fff8e8; font: 600 .78rem var(--sans); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px); }
+
+  .sobre { position: relative; width: 300px; height: 200px; margin: 46px auto 0; cursor: pointer; perspective: 900px; }
+  .sobre .cuerpo { position: absolute; inset: 0; background: linear-gradient(160deg, #2c5442, #1f3d2f); border-radius: 6px; box-shadow: 0 30px 40px -20px rgba(0,0,0,.7); }
+  .sobre .carta { position: absolute; left: 14px; right: 14px; top: 10px; height: 180px; background: var(--papel); border-radius: 4px; z-index: 2; display: grid; place-items: center; transition: transform 1.3s cubic-bezier(.3,.7,.2,1) .9s; }
+  .sobre .carta::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--oro); border-radius: 2px; }
+  .sobre .carta span { font: 400 2rem var(--script); color: var(--verde); }
+  .sobre .bolsillo { position: absolute; inset: 0; z-index: 3; border-radius: 6px; background: linear-gradient(165deg, #2f5947, #22432f);
+    clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); }
+  .sobre .solapa { position: absolute; left: 0; right: 0; top: 0; height: 120px; z-index: 4; transform-origin: 50% 0; transition: transform .8s ease .45s, z-index 0s linear .85s;
+    background: linear-gradient(180deg, #31604b, #27493a); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+  .sobre .cinta { position: absolute; left: -6px; right: -6px; top: 92px; height: 16px; z-index: 5; background: var(--brillo-oro); background-size: 200% 100%; box-shadow: 0 2px 4px rgba(0,0,0,.3); transform-origin: 100% 50%; transition: transform .6s ease-in; }
+  .sobre .lazo { position: absolute; left: 50%; top: 100px; width: 86px; z-index: 6; translate: -50% -50%; transition: transform .7s ease-in, opacity .5s ease .2s; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+  .sobre.abierto .cinta { transform: scaleX(0); }
+  .sobre.abierto .lazo { transform: translate(-230px, 30px) rotate(-40deg); opacity: 0; }
+  .sobre.abierto .solapa { transform: rotateX(180deg); z-index: 1; }
+  .sobre.abierto .carta { transform: translateY(-150px); }
+  .sobre:not(.abierto) { animation: flotar 4s ease-in-out infinite; }
+  @keyframes flotar { 50% { translate: 0 -8px; } }
+  /* video de la entrada (cuando exista CONFIG.videoEntrada) */
+  .video-entrada { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .entrada.con-video .sobre { display: none; }
+  .entrada.con-video .contenido { position: absolute; top: max(28px, env(safe-area-inset-top)); }
+  .entrada.reproduciendo .contenido { opacity: 0; transition: opacity .5s; }
+  /* entrada con dos fotos (cerrada / abierta) */
+  .escena-entrada { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+  .escena-entrada .capa { position: absolute; inset: 0; transform-origin: var(--ox, 67%) var(--oy, 59%); transition: transform 3.2s cubic-bezier(.25,.6,.2,1); }
+  .escena-entrada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .escena-entrada .abierta { opacity: 0; transition: opacity 1.3s ease .55s; }
+  .escena-entrada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,14,6,.55) 0%, rgba(20,14,6,0) 32%); pointer-events: none; }
+  .entrada.abriendo .escena-entrada .capa { transform: scale(1.08); }
+  .entrada.abriendo .escena-entrada .abierta { opacity: 1; }
+  .entrada.con-escena .sobre, .entrada.con-video .sobre { display: none; }
+  .entrada.con-escena .contenido { position: absolute; top: max(28px, env(safe-area-inset-top)); }
+  .entrada.con-escena.abriendo .contenido { opacity: 0; transition: opacity .5s; }
+  .texto-carta { position: absolute; z-index: 2; translate: -50% -50%; text-align: center; opacity: 0; transition: opacity 1s ease 1.6s; pointer-events: none; }
+  .texto-carta b { display: block; font: 600 calc(var(--w) * .3)/1 var(--serif); background: var(--brillo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .texto-carta span { display: block; margin-top: calc(var(--w) * .03); font: 400 calc(var(--w) * .118)/1.05 var(--script); color: var(--verde); white-space: nowrap; }
+  .entrada.abriendo .texto-carta { opacity: 1; }
+  /* entrada sencilla: fondo del árbol + guirnalda + nombre + botón (imágenes del usuario, sin dibujos) */
+  .entrada.simple { background: #0d1b12 url(img/fondo-arbol.webp) center / cover; }
+  .entrada.simple::before { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 60% at 50% 50%, rgba(10,22,14,.78), rgba(10,22,14,.42)); }
+  .guirnalda-entrada, .lema-entrada, .anio-entrada { display: none; }
+  .entrada.simple .guirnalda-entrada { display: block; position: absolute; z-index: 1; top: -12px; left: -50px; width: calc(100% + 100px); max-width: none; height: auto; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); }
+  .entrada.simple .sobre, .entrada.simple .pista { display: none; }
+  .entrada.simple .lema-entrada { display: block; margin-top: 30px; font: 400 2.7rem/1 var(--script); color: #fff8e8; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .entrada.simple .anio-entrada { display: block; margin-top: 4px; font: 600 4.6rem/1 var(--serif); }
+  .entrada.simple .abrir { margin-top: 30px; }
+  .chispa-oro { position: absolute; z-index: 3; width: var(--t, 6px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, #fffbe8 0%, #f3d98c 35%, rgba(201,161,74,0) 70%); animation: estallar var(--d, 1.4s) cubic-bezier(.15,.7,.3,1) forwards; }
+  @keyframes estallar { 0% { transform: translate(0, 0) scale(.4); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; } }
+  .entrada .para-quien, .entrada .invitado { transition: opacity .5s; }
+  .entrada.abriendo .para-quien, .entrada.abriendo .invitado { opacity: 0; }
+
+  /* ===== PORTADA ===== */
+  .portada { padding: 120px 0 30px; }
+  .portada .guirnalda { top: -14px; }
+  .logo { width: 124px; height: auto; margin: 0 auto 22px; filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
+  .tarjeta .etiqueta { color: var(--oro-claro); }
+  .anio { margin-top: 6px; font: 600 6.2rem/1 var(--serif); letter-spacing: .03em; }
+  .frase { margin-top: -4px; font: 400 2.7rem/1.1 var(--script); color: #fff8e8; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .mensaje { margin: 18px auto 0; max-width: 330px; font: italic 500 1.22rem/1.55 var(--serif); color: #f1e6cf; text-wrap: pretty; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .adorno { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 26px auto 0; }
+  .adorno::before, .adorno::after { content: ""; width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--oro)); }
+  .adorno::after { transform: scaleX(-1); }
+  .adorno svg { width: 18px; height: 18px; }
+  .para { margin-top: 22px; }
+  .para .nombre { margin-top: 6px; font: 400 2.9rem/1.15 var(--script); color: #fff; text-wrap: balance; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+
+  /* ===== CUENTA REGRESIVA ===== */
+  .cuenta { padding: 26px 0 10px; }
+  .cuenta .etiqueta { color: var(--oro-claro); }
+  .reloj { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .reloj div { padding: 10px 4px 8px; position: relative; }
+  .reloj div + div { border-left: 1px solid rgba(236,213,154,.35); }
+  .reloj b { display: block; font: 600 2.6rem/1 var(--serif); color: #fff8e8; font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+  .reloj span { display: block; margin-top: 6px; font: 600 .58rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--oro-claro); }
+  .hoy { margin-top: 16px; font: 400 2.6rem var(--script); color: var(--oro-claro); }
+
+  /* ===== LA CENA ===== */
+  .cena { padding-top: 30px; }
+  .titulo { font: 400 3.1rem/1.1 var(--script); color: #fff8e8; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .dato { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid rgba(236,213,154,.25); }
+  .dato:last-of-type { border-bottom: 0; }
+  .dato small { font: 600 .64rem var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--oro-claro); }
+  .dato b { font: 600 1.7rem/1.2 var(--serif); color: #fff8e8; text-wrap: balance; }
+  .dato span { font: italic 500 1.15rem/1.4 var(--serif); color: #e3d7bd; }
+  .botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+  .boton { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--oro-claro); background: rgba(10,22,14,.35); color: #fff8e8; font: 600 .85rem var(--sans); text-decoration: none; cursor: pointer; }
+  .boton.lleno { background: var(--brillo-oro); border-color: transparent; color: #241a06; box-shadow: 0 10px 22px -12px rgba(0,0,0,.8); }
+  .boton svg { width: 17px; height: 17px; flex: none; }
+
+  .confirmar { padding-top: 26px; }
+  .confirmar p { margin-top: 10px; font: italic 500 1.15rem/1.5 var(--serif); color: #f1e6cf; }
+
+  /* ===== CIERRE ===== */
+  .cierre { padding-top: 130px; }
+  .cierre .guirnalda { top: 0; }
+  .cierre .brindis { margin-top: 4px; font: italic 500 1.2rem/1.5 var(--serif); color: #e3d7bd; }
+  .invita { margin: 26px auto 0; padding-top: 22px; border-top: 1px solid rgba(236,213,154,.3); max-width: 300px; }
+  .logo-publi { width: 250px; height: auto; margin: 16px auto 0; padding: 16px 22px; background: #fff; border-radius: 12px; box-shadow: 0 14px 30px -14px rgba(0,0,0,.7); }
+  .firma { padding: 26px 20px 34px; text-align: center; font: 500 .72rem var(--sans); color: rgba(255,248,232,.7); }
+  .firma a { color: var(--oro-claro); }
+
+  .revelar { opacity: 0; translate: 0 20px; transition: opacity 1s ease, translate 1s ease; }
+  .revelar.visible { opacity: 1; translate: 0 0; }
+
+  @media (max-width: 360px) { .anio { font-size: 5.2rem; } .sobre { width: 270px; height: 180px; } .sobre .carta { height: 160px; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+    .revelar { opacity: 1; translate: 0 0; }
+  }
+</style>
+</head>
+<body class="cerrada">
+<div class="fondo" id="fondo" aria-hidden="true"></div>
+
+<!-- ENTRADA -->
+<div class="entrada" id="entrada">
+  <img class="guirnalda-entrada" src="img/guirnalda.webp" alt="" aria-hidden="true" width="1285" height="267" />
+  <div class="contenido">
+    <p class="etiqueta para-quien" id="saludo-entrada">Tienes una invitación</p>
+    <p class="invitado" id="invitado" hidden></p>
+    <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir el sobre">
+      <div class="cuerpo"></div>
+      <div class="carta"><span>Cena de fin de año</span></div>
+      <div class="bolsillo"></div>
+      <div class="solapa"></div>
+      <div class="cinta"></div>
+      <svg class="lazo" viewBox="0 0 100 60" aria-hidden="true">
+        <defs><linearGradient id="go" x1="0" x2="1"><stop offset="0" stop-color="#9c7424"/><stop offset=".35" stop-color="#ecd59a"/><stop offset=".55" stop-color="#fff4cf"/><stop offset=".75" stop-color="#d2ab52"/><stop offset="1" stop-color="#8e6516"/></linearGradient></defs>
+        <path d="M50 30C38 10 12 4 8 16s20 18 42 14zM50 30c12-20 38-26 42-14S72 34 50 30z" fill="url(#go)" stroke="#8e6516" stroke-width="1"/>
+        <path d="M47 32L34 58l8-2 4 4 4-26zM53 32l13 26-8-2-4 4-4-26z" fill="url(#go)" stroke="#8e6516" stroke-width="1"/>
+        <rect x="43" y="23" width="14" height="14" rx="4" fill="url(#go)" stroke="#8e6516" stroke-width="1"/>
+      </svg>
+    </div>
+    <p class="lema-entrada">Cena de fin de año</p>
+    <p class="anio-entrada oro">2026</p>
+    <p class="pista" id="pista">Toca el sobre para abrirlo</p>
+    <button class="abrir" id="abrir" type="button" hidden>Abrir invitación</button>
+  </div>
+</div>
+
+<main class="tarjeta" id="tarjeta">
+  <section class="portada" id="portada">
+    <img class="guirnalda" src="img/guirnalda.webp" alt="" aria-hidden="true" width="1285" height="267" />
+    <div class="papel revelar">
+      <img class="logo" src="img/uniminuto-blanco.svg" alt="UNIMINUTO · Corporación Universitaria Minuto de Dios" width="261" height="186" />
+      <p class="etiqueta">Cena de fin de año</p>
+      <p class="anio oro">2026</p>
+      <p class="frase">se iluminó contigo</p>
+      <p class="mensaje">Queremos cerrar el año como se merece: alrededor de una mesa, compartiendo una noche especial para agradecer la confianza, el compromiso y cada meta que alcanzamos juntos.</p>
+      <div class="para" id="para" hidden>
+        <div class="adorno"><svg viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#ecd59a"/></svg></div>
+        <p class="etiqueta" style="margin-top:18px">Invitación para</p>
+        <p class="nombre" id="nombre-portada"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cuenta">
+    <p class="etiqueta revelar">Cuenta regresiva</p>
+    <div class="reloj revelar" id="reloj" aria-live="off">
+      <div><b id="dias">0</b><span>días</span></div>
+      <div><b id="horas">0</b><span>horas</span></div>
+      <div><b id="minutos">0</b><span>min</span></div>
+      <div><b id="segundos">0</b><span>seg</span></div>
+    </div>
+    <p class="hoy revelar" id="hoy" hidden>¡Es hoy!</p>
+  </section>
+
+  <section class="cena" id="cena">
+    <div class="papel revelar">
+      <p class="titulo">La cena</p>
+      <div class="dato"><small>Cuándo</small><b data-dia></b><span data-hora></span></div>
+      <div class="dato"><small>Dónde</small><b data-lugar></b><span data-direccion></span></div>
+      <div class="botones">
+        <a class="boton lleno" id="como-llegar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>
+          Cómo llegar
+        </a>
+        <button class="boton" id="agendar" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Agendar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="confirmar" id="confirmar" hidden>
+    <div class="papel revelar">
+      <p class="etiqueta">Confirma tu asistencia</p>
+      <p>Cuéntanos si nos acompañas, así preparamos tu puesto en la mesa.</p>
+      <div class="botones"><a class="boton lleno" id="boton-confirmar" target="_blank" rel="noopener">Confirmar por WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <img class="guirnalda" src="img/guirnalda.webp" alt="" aria-hidden="true" width="1285" height="267" loading="lazy" />
+    <div class="papel revelar">
+      <p class="titulo">¡Te esperamos!</p>
+      <p class="brindis">Tu presencia hace que esta noche brille.</p>
+      <div class="invita">
+        <p class="etiqueta">Con gratitud, te invita</p>
+        <img class="logo-publi" src="img/publicenter.svg" alt="Publicenter del Llano" width="444" height="112" />
+      </div>
+    </div>
+  </section>
+
+  <p class="firma">Hecha con 🤍 por <a href="https://innube.online/invitaciones/" target="_blank" rel="noopener">Innube</a></p>
+</main>
+
+<script>
+  /* ============ CONFIG: lo que cambia en esta invitación ============ */
+  const CONFIG = {
+    anfitrion: "Publicenter del Llano",
+    entradaSimple: true, // true = entrada con el fondo del árbol, la guirnalda, el nombre y el botón (sin cascanueces)
+    // ENTRADA con dos fotos del MISMO encuadre: sobre cerrado y sobre abierto (tiene prioridad sobre el video)
+    escena: { cerrada: "img/sobre-cerrado.webp", abierta: "img/sobre-abierto.webp", lazo: [67, 59], carta: [69.2, 51.5, 30] }, // lazo y carta = posición en % de la foto (carta: x, y, ancho)
+    videoEntrada: "", // ej. "img/entrada.mp4" (si no hay escena ni video, se usa el sobre animado)
+    posterEntrada: "", // ej. "img/entrada.jpg": primer cuadro del video
+    fondo: "img/fondo-arbol.webp", // árbol desenfocado (imagen del usuario)
+    inicio: "2026-12-21T19:00:00-05:00", // hora de Colombia
+    duracionHoras: 4,
+    dia: "Lunes 21 de diciembre",
+    hora: "7:00 p. m.",
+    lugar: "Restaurante Cielo & Sazón",
+    direccion: "Piso 8 · Edificio Potenza, Villavicencio",
+    mapa: "https://share.google/wANZe5v6dE1mDehFK",
+    whatsapp: "", // número para confirmar, ej. "573001234567" (vacío = no aparece)
+    // enlace amigable (sin tildes) → nombre como se ve en la tarjeta. Ej.: …/uniminuto/?carlos-pabon
+    invitados: {
+      "carlos-pabon": "Dr. Carlos Pabón y Esposa",
+      "magda-barrios": "Vice Magda Barrios",
+      "katherin-gomez": "Vice Katherin Gómez",
+      "xiomara": "Xiomara",
+      "ancizar-castano": "Ancizar Castaño",
+      "oscar-rodriguez": "Óscar Rodríguez",
+      "jonathan-garrido": "Jonathan Garrido",
+      "nancy-zanabria": "Nancy Zanabria",
+      "sandra-angel": "Sandra Angel",
+      "luz-mery-raigozo": "Luz Mery Raigozo",
+      "jhon-beltran": "Jhon Beltrán",
+      "nora-velez": "Nora Vélez",
+    },
+  };
+
+  const poner = (sel, txt) => document.querySelectorAll(sel).forEach((e) => (e.textContent = txt));
+
+  /* ---------- fondo y luces ---------- */
+  if (CONFIG.fondo) {
+    const f = document.getElementById("fondo");
+    f.classList.add("con-imagen");
+    f.style.backgroundImage = `url(${CONFIG.fondo})`;
+  }
+
+  /* ---------- nombre del invitado, desde el enlace ( ?ana-maria-gomez  ·  ?para=Ana María Gómez ) ---------- */
+  function nombreDelEnlace() {
+    const q = new URLSearchParams(location.search);
+    let crudo = q.get("para");
+    if (!crudo) {
+      const primero = location.search.slice(1).split("&")[0];
+      if (primero && !primero.includes("=")) crudo = decodeURIComponent(primero).replace(/-/g, " ");
+    }
+    if (!crudo) return "";
+    const clave = crudo.trim().toLowerCase().replace(/\s+/g, "-");
+    if (CONFIG.invitados && CONFIG.invitados[clave]) return CONFIG.invitados[clave];
+    const minusculas = ["y", "e", "de", "del", "la", "las", "los"];
+    return crudo.trim().replace(/\s+/g, " ").slice(0, 60).split(" ")
+      .map((p, i) => (i > 0 && minusculas.includes(p.toLowerCase()) ? p.toLowerCase() : p.charAt(0).toUpperCase() + p.slice(1)))
+      .join(" ");
+  }
+  const invitado = nombreDelEnlace();
+  if (invitado) {
+    document.getElementById("saludo-entrada").textContent = "Una invitación especial para";
+    const el = document.getElementById("invitado");
+    el.textContent = invitado; el.hidden = false;
+    document.getElementById("nombre-portada").textContent = invitado;
+    document.getElementById("para").hidden = false;
+    document.title = `${invitado}: cena de fin de año 2026 ✨`;
+  }
+  poner("[data-dia]", CONFIG.dia);
+  poner("[data-hora]", CONFIG.hora);
+  poner("[data-lugar]", CONFIG.lugar);
+  poner("[data-direccion]", CONFIG.direccion);
+  if (CONFIG.whatsapp) {
+    document.getElementById("confirmar").hidden = false;
+    const texto = `Hola, confirmo mi asistencia a la cena de fin de año del ${CONFIG.dia.toLowerCase()}.` + (invitado ? ` Soy ${invitado}.` : "");
+    document.getElementById("boton-confirmar").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
+  }
+
+  /* ---------- cómo llegar y agendar ---------- */
+  document.getElementById("como-llegar").href = CONFIG.mapa;
+  const inicio = new Date(CONFIG.inicio);
+  const fin = new Date(inicio.getTime() + CONFIG.duracionHoras * 3600e3);
+  const utc = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const tituloEvento = "Cena de fin de año 2026 ✨";
+  const detalle = `Cena de fin de año. Invita ${CONFIG.anfitrion}. Cómo llegar: ${CONFIG.mapa}`;
+  const dondeTexto = `${CONFIG.lugar}, ${CONFIG.direccion}`;
+  document.getElementById("agendar").addEventListener("click", () => {
+    if (/android/i.test(navigator.userAgent)) {
+      const u = new URL("https://calendar.google.com/calendar/render");
+      u.searchParams.set("action", "TEMPLATE");
+      u.searchParams.set("text", tituloEvento);
+      u.searchParams.set("dates", `${utc(inicio)}/${utc(fin)}`);
+      u.searchParams.set("details", detalle);
+      u.searchParams.set("location", dondeTexto);
+      window.open(u, "_blank", "noopener");
+      return;
+    }
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Innube//Invitacion//ES", "BEGIN:VEVENT",
+      `UID:cena-fin-de-anio-${utc(inicio)}@innube.online`, `DTSTAMP:${utc(new Date())}`,
+      `DTSTART:${utc(inicio)}`, `DTEND:${utc(fin)}`,
+      `SUMMARY:${tituloEvento}`, `DESCRIPTION:${detalle}`, `LOCATION:${dondeTexto}`,
+      "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", `DESCRIPTION:${tituloEvento}`, "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR",
+    ].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "cena-fin-de-anio-2026.ics";
+    a.click();
+  });
+
+  /* ---------- cuenta regresiva ---------- */
+  const dos = (n) => String(n).padStart(2, "0");
+  function contar() {
+    const falta = inicio - Date.now();
+    if (falta <= 0) {
+      document.getElementById("reloj").hidden = true;
+      const hoy = document.getElementById("hoy");
+      hoy.hidden = false;
+      hoy.textContent = falta > -CONFIG.duracionHoras * 3600e3 ? "¡Ya empezó!" : "¡Gracias por acompañarnos!";
+      return;
+    }
+    const s = Math.floor(falta / 1000);
+    document.getElementById("dias").textContent = Math.floor(s / 86400);
+    document.getElementById("horas").textContent = dos(Math.floor((s % 86400) / 3600));
+    document.getElementById("minutos").textContent = dos(Math.floor((s % 3600) / 60));
+    document.getElementById("segundos").textContent = dos(s % 60);
+    if (new Date().toDateString() === inicio.toDateString()) document.getElementById("hoy").hidden = false;
+  }
+  contar();
+  setInterval(contar, 1000);
+
+  /* ---------- abrir la invitación ---------- */
+  const entrada = document.getElementById("entrada");
+  const sobre = document.getElementById("sobre");
+  const observador = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("visible"), observador.unobserve(e.target))), { threshold: 0.12 });
+  let abierta = false;
+  function mostrarTarjeta() {
+    entrada.classList.add("fuera");
+    document.body.classList.remove("cerrada");
+    setTimeout(() => entrada.remove(), 1100);
+    document.querySelectorAll(".revelar").forEach((e) => observador.observe(e));
+  }
+  function abrir() {
+    if (abierta) return;
+    abierta = true;
+    document.getElementById("pista").style.visibility = "hidden";
+    if (CONFIG.entradaSimple) { mostrarTarjeta(); return; }
+    if (hayEscena) {
+      // estallido de brillo en el lazo y fundido a la foto del sobre abierto
+      entrada.classList.add("abriendo");
+      estallido();
+      setTimeout(mostrarTarjeta, 3300);
+    } else if (CONFIG.videoEntrada) {
+      // el cascanueces jala la cinta y abre el sobre; al terminar aparece la tarjeta
+      const v = document.getElementById("video-entrada");
+      entrada.classList.add("reproduciendo");
+      v.play().catch(mostrarTarjeta);
+      v.addEventListener("ended", mostrarTarjeta, { once: true });
+      setTimeout(mostrarTarjeta, 12000); // por si el video no avisa que terminó
+    } else {
+      entrada.classList.add("abriendo");
+      sobre.classList.add("abierto");
+      setTimeout(mostrarTarjeta, 2500);
+    }
+  }
+  const hayEscena = !CONFIG.entradaSimple && !!(CONFIG.escena && CONFIG.escena.cerrada && CONFIG.escena.abierta);
+  if (CONFIG.entradaSimple) {
+    entrada.classList.add("simple");
+    document.getElementById("abrir").hidden = false;
+    document.getElementById("pista").hidden = true;
+  }
+  let puntoLazo = () => [0, 0];
+  if (hayEscena) {
+    entrada.classList.add("con-escena");
+    entrada.insertAdjacentHTML("afterbegin", `<div class="escena-entrada" id="escena-entrada"><div class="capa"><img src="${CONFIG.escena.cerrada}" alt="Un cascanueces junto a un sobre verde atado con cinta dorada" /><img class="abierta" src="${CONFIG.escena.abierta}" alt="" /><div class="texto-carta" id="texto-carta"><b>2026</b><span>Cena de fin de año</span></div></div></div>`);
+    document.getElementById("abrir").hidden = false;
+    document.getElementById("pista").hidden = true;
+    // dónde queda el lazo en la pantalla (la foto se recorta con object-fit: cover)
+    const foto = document.querySelector("#escena-entrada img");
+    puntoLazo = () => {
+      const W = innerWidth, H = innerHeight, w = foto.naturalWidth || 720, h = foto.naturalHeight || 1280;
+      const k = Math.max(W / w, H / h);
+      return [(W - w * k) / 2 + (CONFIG.escena.lazo[0] / 100) * w * k, (H - h * k) / 2 + (CONFIG.escena.lazo[1] / 100) * h * k];
+    };
+    const capa = document.querySelector("#escena-entrada .capa");
+    const enPantalla = (px, py) => {
+      const W = innerWidth, H = innerHeight, w = foto.naturalWidth || 720, h = foto.naturalHeight || 1280;
+      const k = Math.max(W / w, H / h);
+      return [(W - w * k) / 2 + (px / 100) * w * k, (H - h * k) / 2 + (py / 100) * h * k, w * k];
+    };
+    const ubicar = () => {
+      const [x, y] = puntoLazo(); capa.style.setProperty("--ox", `${x}px`); capa.style.setProperty("--oy", `${y}px`);
+      if (CONFIG.escena.carta) {
+        const [cx, cy, ancho] = enPantalla(CONFIG.escena.carta[0], CONFIG.escena.carta[1]);
+        const t = document.getElementById("texto-carta");
+        t.style.left = `${cx}px`; t.style.top = `${cy}px`; t.style.setProperty("--w", `${(CONFIG.escena.carta[2] / 100) * ancho}px`);
+      }
+    };
+    foto.addEventListener("load", ubicar); addEventListener("resize", ubicar); ubicar();
+  }
+  function estallido() {
+    const [x, y] = puntoLazo();
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement("span");
+      c.className = "chispa-oro";
+      const ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 170;
+      c.style.cssText = `left:${x}px;top:${y}px;--t:${(5 + Math.random() * 13).toFixed(1)}px;--x:${(Math.cos(ang) * dist).toFixed(0)}px;--y:${(Math.sin(ang) * dist - 30).toFixed(0)}px;--d:${(0.9 + Math.random() * 1.1).toFixed(2)}s;animation-delay:${(Math.random() * 0.25).toFixed(2)}s`;
+      entrada.appendChild(c);
+    }
+  }
+  if (!hayEscena && CONFIG.videoEntrada) {
+    entrada.classList.add("con-video");
+    entrada.insertAdjacentHTML("afterbegin", `<video class="video-entrada" id="video-entrada" src="${CONFIG.videoEntrada}" ${CONFIG.posterEntrada ? `poster="${CONFIG.posterEntrada}"` : ""} muted playsinline preload="auto"></video>`);
+    document.getElementById("abrir").hidden = false;
+    document.getElementById("pista").hidden = true;
+  }
+  sobre.addEventListener("click", abrir);
+  sobre.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && abrir());
+  document.getElementById("abrir").addEventListener("click", abrir);
+
+  if (location.hash === "#captura") { // para revisar la tarjeta completa en una sola imagen
+    entrada.remove();
+    document.body.classList.remove("cerrada");
+    document.querySelectorAll(".revelar").forEach((e) => { e.style.transition = "none"; e.classList.add("visible"); });
+  }
+  if (location.hash === "#escena-abierta" && hayEscena) { entrada.classList.add("abriendo"); estallido(); }
+  if (location.hash === "#sobre-abierto") { entrada.classList.add("abriendo"); sobre.classList.add("abierto"); document.getElementById("pista").style.visibility = "hidden"; }
+</script>
+</body>
+</html>

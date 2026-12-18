@@ -1,0 +1,12 @@
+# Se publica SOLO la tarjeta y sus imágenes. Todo lo demás (originales del cliente,
+# imágenes de Gemini, versiones anteriores) se queda en este computador.
+/*
+!/.gitignore
+!/index.html
+!/img/
+/img/*
+!/img/fondo-arbol.webp
+!/img/guirnalda.webp
+!/img/uniminuto-blanco.svg
+!/img/publicenter.svg
+!/img/vista-previa.jpg
