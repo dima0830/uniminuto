@@ -75,7 +75,7 @@
   .entrada { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; transition: opacity 1s ease; }
   .entrada.fuera { opacity: 0; pointer-events: none; }
   .entrada .contenido { position: relative; z-index: 2; width: min(100%, 480px); padding: 0 24px; text-align: center; }
-  .entrada .para-quien { color: var(--oro-claro); }
+  .entrada .para-quien { color: var(--oro-claro); letter-spacing: .24em; line-height: 1.8; text-wrap: balance; max-width: 300px; margin: 0 auto; }
   .entrada .invitado { margin-top: 10px; font: 500 2.1rem/1.15 var(--serif); color: #fff8e8; text-wrap: balance; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
   .entrada .pista { margin-top: 30px; font: italic 500 1.15rem var(--serif); color: var(--oro-claro); opacity: .9; animation: latido 2.4s ease-in-out infinite; }
   @keyframes latido { 50% { opacity: .45; } }
@@ -200,7 +200,7 @@
 <div class="entrada" id="entrada">
   <img class="guirnalda-entrada" src="img/guirnalda.webp" alt="" aria-hidden="true" width="1285" height="267" />
   <div class="contenido">
-    <p class="etiqueta para-quien" id="saludo-entrada">Tienes una invitación</p>
+    <p class="etiqueta para-quien" id="saludo-entrada">Publicenter tiene una invitación para ti</p>
     <p class="invitado" id="invitado" hidden></p>
     <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir el sobre">
       <div class="cuerpo"></div>
@@ -353,7 +353,7 @@
   }
   const invitado = nombreDelEnlace();
   if (invitado) {
-    document.getElementById("saludo-entrada").textContent = "Una invitación especial para";
+    document.getElementById("saludo-entrada").textContent = "Publicenter tiene una invitación para";
     const el = document.getElementById("invitado");
     el.textContent = invitado; el.hidden = false;
     document.getElementById("nombre-portada").textContent = invitado;
