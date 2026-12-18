@@ -190,6 +190,14 @@
 
 
   /* ---------- animación: cada pieza entra por separado, en cascada ---------- */
+  /* música */
+  .boton-musica { position: fixed; z-index: 40; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--oro-claro); background: rgba(13,27,18,.72); border: 1px solid rgba(236,213,154,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; box-shadow: 0 8px 20px -8px rgba(0,0,0,.7); }
+  .boton-musica svg { width: 22px; height: 22px; }
+  .boton-musica .silencio, .boton-musica.pausada .nota { display: none; }
+  .boton-musica.pausada .silencio { display: block; }
+  .boton-musica:not(.pausada) .nota { animation: latir 1.6s ease-in-out infinite; }
+  @keyframes latir { 50% { transform: scale(1.12); } }
+  body.captura .boton-musica { display: none; }
   .preparando .pieza { transition: none !important; }
   .revelar.con-piezas { opacity: 1; translate: 0 0; transition: none; }
   .pieza { opacity: 0; translate: 0 22px; filter: blur(6px); transition: opacity .9s ease, translate .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; transition-delay: var(--d, 0s); }
@@ -252,6 +260,12 @@
     <button class="abrir" id="abrir" type="button" hidden>Abrir invitación</button>
   </div>
 </div>
+
+<audio id="musica" src="img/noche-de-paz.mp3" loop preload="auto"></audio>
+<button class="boton-musica" id="boton-musica" type="button" aria-label="Pausar la música" hidden>
+  <svg class="nota" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5H9V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="silencio" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9 9v9.5a2.5 2.5 0 1 1-2.5-2.5H9M9 5l11-2v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <main class="tarjeta" id="tarjeta">
   <section class="portada" id="portada">
@@ -485,7 +499,27 @@
   const sobre = document.getElementById("sobre");
   const observador = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("visible"), observador.unobserve(e.target))), { threshold: 0.12 });
   let abierta = false;
+  /* ---------- música: empieza con el toque en "Abrir invitación" ---------- */
+  const musica = document.getElementById("musica");
+  const botonMusica = document.getElementById("boton-musica");
+  musica.volume = 0.55;
+  function sonar() {
+    botonMusica.hidden = false;
+    musica.play().then(() => botonMusica.classList.remove("pausada")).catch(() => botonMusica.classList.add("pausada"));
+  }
+  botonMusica.addEventListener("click", () => {
+    if (musica.paused) sonar();
+    else { musica.pause(); botonMusica.classList.add("pausada"); botonMusica.setAttribute("aria-label", "Poner la música"); }
+    if (!musica.paused) botonMusica.setAttribute("aria-label", "Pausar la música");
+  });
+  // si la persona cambia de aplicación, se pausa; al volver, sigue
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { if (!musica.paused) { musica.pause(); musica.dataset.volver = "1"; } }
+    else if (musica.dataset.volver) { delete musica.dataset.volver; sonar(); }
+  });
+
   function mostrarTarjeta() {
+    sonar();
     entrada.classList.add("fuera");
     document.body.classList.remove("cerrada");
     setTimeout(() => entrada.remove(), 1100);
