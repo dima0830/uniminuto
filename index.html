@@ -230,7 +230,7 @@
 <div class="entrada" id="entrada">
   <img class="guirnalda-entrada" src="img/guirnalda.webp" alt="" aria-hidden="true" width="1736" height="326" />
   <div class="contenido">
-    <p class="etiqueta para-quien" id="saludo-entrada">Publicenter tiene una invitación para ti</p>
+    <p class="etiqueta para-quien" id="saludo-entrada">Publicenter tiene el gusto de invitarte</p>
     <p class="invitado" id="invitado" hidden></p>
     <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir el sobre">
       <div class="cuerpo"></div>
@@ -383,7 +383,7 @@
   }
   const invitado = nombreDelEnlace();
   if (invitado) {
-    document.getElementById("saludo-entrada").textContent = "Publicenter tiene una invitación para";
+    document.getElementById("saludo-entrada").textContent = "Publicenter tiene el gusto de invitarte";
     const el = document.getElementById("invitado");
     el.textContent = invitado; el.hidden = false;
     document.getElementById("nombre-portada").textContent = invitado;
