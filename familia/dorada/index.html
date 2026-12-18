@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz Navidad · Álvaro D. y Luz P.</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎄 Una tarjeta de Navidad de Álvaro y Luz">
+<meta property="og:description" content="Ábrela: tiene una sorpresa para ti 🎁">
+<meta property="og:image" content="https://feliznavidad2026.innube.online/familia/vista-previa.jpg">
+<meta property="og:image:secure_url" content="https://feliznavidad2026.innube.online/familia/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¡Feliz Navidad! Una tarjeta de Álvaro y Luz">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://feliznavidad2026.innube.online/familia/dorada/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="image" href="img/sala.webp">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--crema:#fbf4e8;--vino:#7a1f2e;--rojo:#a3232f;--oro:#b8902f;--oro2:#d9b866;--verde:#2d5a43;--cafe:#4a3326}
+html{scroll-snap-type:y proximity;background:#ecdfca}
+body{font-family:Lora,serif;color:var(--cafe);text-align:center;overflow-x:clip}
+body.cerrada{overflow:hidden;height:100svh}
+.pagina{position:relative;max-width:460px;margin:0 auto;background:var(--crema);overflow:hidden;box-shadow:0 0 40px rgba(122,31,46,.15)}
+/* luz cálida suave en las escenas claras */
+.calida{background:
+  radial-gradient(ellipse at 50% 0%,rgba(217,184,102,.28),transparent 60%),
+  radial-gradient(ellipse at 50% 100%,rgba(163,35,47,.08),transparent 55%),var(--crema)}
+.escena{position:relative;height:100svh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 18px}
+
+/* ---------- 1. la sala se enciende ---------- */
+.e1{padding:0;overflow:hidden;justify-content:flex-end;background:#2a1a12}
+.e1 video,.e1 .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.25) saturate(.7)}
+.e1 video,.e1 .poster{transform:scale(1.18)}
+.abierta .e1 video,.abierta .e1 .poster{animation:enciende 3.2s .3s cubic-bezier(.25,.6,.3,1) forwards}
+@keyframes enciende{from{transform:scale(1.18)}to{filter:brightness(1) saturate(1);transform:scale(1)}}
+.arbol{position:absolute;right:-3%;bottom:7svh;height:58svh;max-height:520px;transform-origin:50% 100%;transform:scale(0);z-index:2}
+.arbol img{height:100%;display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.abierta .arbol{animation:crece 1.3s 2.4s cubic-bezier(.3,1.4,.5,1) forwards}
+.abierta .arbol img{animation:titila 2.2s 3.8s ease-in-out infinite}
+@keyframes crece{to{transform:scale(1)}}
+@keyframes titila{0%,100%{filter:drop-shadow(0 12px 14px rgba(0,0,0,.35)) brightness(1)}50%{filter:drop-shadow(0 0 22px rgba(255,214,120,.85)) brightness(1.12)}}
+/* Santa entra caminando, se detiene, se ríe y saluda */
+.santa3d{position:absolute;right:-1%;bottom:5svh;height:41svh;width:calc(41svh * 424 / 640);z-index:3;opacity:0;transform:translateX(115%)}
+.santa3d video,.santa3d img{height:100%;width:auto;display:block;filter:drop-shadow(0 14px 10px rgba(30,15,5,.45))}
+.abierta .santa3d{animation:entra-santa 2.4s 3s cubic-bezier(.25,.7,.35,1) forwards}
+.abierta .santa3d video,.abierta .santa3d img{animation:pasos .4s 3s 6 ease-in-out}
+@keyframes entra-santa{0%{opacity:1;transform:translateX(115%)}100%{opacity:1;transform:none}}
+@keyframes pasos{50%{transform:translateY(-10px) rotate(-2deg)}}
+.regalos1{position:absolute;left:8%;bottom:11svh;display:flex;align-items:flex-end;gap:0;z-index:3}
+.regalos1 img{width:86px;display:block;opacity:0;transform:translateY(-60svh);filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.regalos1 img:nth-child(2){width:72px;margin-left:-14px}.regalos1 img:nth-child(3){width:78px;margin-left:-12px}
+.abierta .regalos1 img{animation:cae1 .9s cubic-bezier(.3,1.5,.5,1) forwards}
+.abierta .regalos1 img:nth-child(1){animation-delay:5.6s}.abierta .regalos1 img:nth-child(2){animation-delay:6s}.abierta .regalos1 img:nth-child(3){animation-delay:6.4s}
+@keyframes cae1{to{opacity:1;transform:none}}
+.baja{position:absolute;left:50%;translate:-50% 0;bottom:2.2svh;z-index:4;background:rgba(251,244,232,.92);color:var(--vino);font:600 12px Lora;padding:6px 14px 4px;border-radius:999px;opacity:0;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.baja b{display:block;font-size:16px;line-height:.8;animation:rebota 1.4s ease-in-out infinite}
+.abierta .baja{animation:aparece 1s 7.4s forwards}
+@keyframes rebota{50%{transform:translateY(4px)}}
+
+/* ---------- 2. las medias ---------- */
+.e2{padding:9svh 18px 3svh;justify-content:space-between}
+.piso{display:flex;justify-content:center;align-items:flex-end;width:100%}
+.piso img{width:min(30%,16svh);display:block;filter:drop-shadow(0 8px 8px rgba(74,51,38,.3));opacity:0;transform:translateY(-40svh)}
+.piso img:nth-child(2){width:min(26%,14svh);margin:0 -2%}
+.e2.ve .piso img{animation:cae1 .9s cubic-bezier(.3,1.5,.5,1) forwards}
+.e2.ve .piso img:nth-child(1){animation-delay:1.4s}.e2.ve .piso img:nth-child(2){animation-delay:1.7s}.e2.ve .piso img:nth-child(3){animation-delay:2s}
+.e2 .titulo{font:7.5svh/1.1 'Great Vibes',cursive;color:var(--rojo)}
+.e2 .sub{font:600 12px Lora;letter-spacing:.28em;text-transform:uppercase;color:var(--oro);margin-top:8px}
+.repisa{position:relative;width:min(100%,58svh);margin-top:0;padding-top:12px}
+.repisa::before{content:"";position:absolute;left:2%;right:2%;top:0;height:14px;border-radius:7px;background:linear-gradient(#8a5a3a,#5e3a24);box-shadow:0 6px 10px rgba(74,51,38,.3)}
+.medias{display:flex;justify-content:center;align-items:flex-start;gap:6px}
+.media{position:relative;width:29%;transform-origin:22% 4%;opacity:0;transform:translateY(-30px)}
+.media.yo{width:36%}
+.media img{width:100%;display:block;filter:drop-shadow(0 8px 8px rgba(74,51,38,.3))}
+.e2.ve .media{animation:engancha .8s cubic-bezier(.3,1.5,.5,1) forwards,balancea 3.6s ease-in-out infinite}
+.e2.ve .media:nth-child(1){animation-delay:.2s,1.1s}.e2.ve .media:nth-child(2){animation-delay:.55s,1.4s}.e2.ve .media:nth-child(3){animation-delay:.9s,1.7s}
+@keyframes engancha{to{opacity:1;transform:none}}
+@keyframes balancea{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+
+/* ---------- 3. el retrato entre bolas ---------- */
+.e3{justify-content:flex-start;padding:0 16px 48px}
+.colgantes{position:relative;width:100%;height:17svh}
+.colgantes .guirnalda{position:absolute;left:-7%;width:114%;max-width:none;top:-1svh;z-index:3;opacity:0;transform:translateY(-30px);transition:opacity .9s,transform .9s}
+.e3.ve .colgantes .guirnalda{opacity:1;transform:none}
+.cuelga{position:absolute;top:calc(min(460px,100vw)*.12);z-index:2;transform-origin:50% 0;opacity:0;transform:translateY(-25svh)}
+.cuelga i{display:block;width:1.5px;margin:0 auto;background:linear-gradient(var(--oro2),var(--oro))}
+.cuelga img{display:block;width:100%;margin-top:-3px;filter:drop-shadow(0 6px 6px rgba(74,51,38,.3))}
+.e3.ve .cuelga{animation:baja-b 1.1s var(--t) cubic-bezier(.3,1.4,.5,1) forwards,mece var(--m) calc(var(--t) + 1.1s) ease-in-out infinite}
+.e3.ve .cuelga img{animation:gira 6s calc(var(--t) + 2s) ease-in-out infinite}
+@keyframes baja-b{to{opacity:1;transform:none}}
+@keyframes mece{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+@keyframes gira{0%,65%{transform:rotateY(0)}82%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.retrato{width:min(60%,29svh);margin-top:-6svh;position:relative;z-index:2;filter:drop-shadow(0 10px 16px rgba(122,31,46,.3))}
+.retrato img{width:100%;display:block}
+.e3 .retrato{opacity:0;transform:scale(.7)}
+.e3.ve .retrato{animation:entra 1.1s .5s cubic-bezier(.2,1.4,.4,1) forwards,flota 5s 1.8s ease-in-out infinite}
+@keyframes entra{to{opacity:1;transform:none}}
+@keyframes flota{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.para{margin-top:1svh;font:600 max(11px,1.35svh) Lora;letter-spacing:.28em;text-transform:uppercase;color:var(--oro)}
+.nombre{font:7.4svh/1.2 'Great Vibes',cursive;color:var(--vino);padding:0 10px}
+.msg{font:600 min(4.6vw,2.15svh)/1.55 Lora;color:var(--cafe);max-width:min(400px,92%)}
+.cierre{display:grid;grid-template-columns:1fr auto;align-items:end;width:100%;max-width:440px;margin-top:2svh}
+.firma{padding-bottom:6px}
+
+/* ---------- 4. Álvaro y Luz ---------- */
+.papas{height:27svh}
+.papas video,.papas img{height:100%;width:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 10px rgba(122,31,46,.2))}
+.firma .pre{font:italic 600 max(12.5px,1.6svh)/1.4 Lora;color:var(--vino)}
+.firma .nom{font:min(9vw,4.4svh)/1.4 'Mrs Saint Delafield',cursive;color:var(--vino);display:inline-block;padding:2px 14px 0;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.e3.ve .firma .nom{animation:escribe 2.4s 3.6s steps(40) forwards}
+@keyframes escribe{to{clip-path:inset(0 0 0 0)}}
+.boton{margin-top:8px;background:var(--vino);color:#fff6ea;border:0;border-radius:999px;padding:11px 22px;font:600 14px Lora;box-shadow:0 6px 16px -6px rgba(122,31,46,.6);cursor:pointer}
+.innube{position:absolute;left:0;right:0;bottom:17px;display:flex;align-items:center;justify-content:center;gap:5px;font:600 10px Lora;color:rgba(74,51,38,.6);text-decoration:none;letter-spacing:.04em}
+.innube img{height:20px;width:auto;opacity:.85}
+.credito{position:absolute;left:0;right:0;bottom:4px;font-size:7.5px;color:rgba(122,31,46,.5)}
+
+/* aparición al bajar */
+.rev{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s cubic-bezier(.2,1,.3,1)}
+.ve .rev{opacity:1;transform:none}
+.d1{transition-delay:.3s}.d2{transition-delay:.7s}.d3{transition-delay:1.1s}.d4{transition-delay:1.5s}.d5{transition-delay:2.2s}.d6{transition-delay:6s}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+
+/* destellos dorados */
+#brillos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+
+/* ---------- portada ---------- */
+.portada{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--crema);transition:opacity .9s}
+.portada .p0{width:110px;margin-bottom:6px;transform-origin:50% 0;animation:mece 3s ease-in-out infinite}
+.portada .p1{font:600 14px Lora;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+.portada .p2{font:64px/1.3 'Great Vibes',cursive;color:var(--rojo);padding:0 12px}
+.portada .p3{margin-top:16px;background:var(--vino);color:#fff6ea;border-radius:999px;padding:12px 26px;font:600 17px Lora;box-shadow:0 8px 22px -8px rgba(122,31,46,.7);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.06)}}
+.portada.fuera{opacity:0;pointer-events:none}
+.sonido{position:fixed;top:10px;right:max(10px,calc(50vw - 220px));z-index:15;width:36px;height:36px;border-radius:50%;border:1px solid rgba(122,31,46,.3);background:rgba(251,244,232,.92);color:var(--vino);font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+@media (max-height:720px){.colgado{width:min(50%,20svh)}.retrato{width:min(52%,24svh)}.papas{height:22svh}.e3 .guirnalda{width:min(112%,52svh)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="cerrada">
+<div class="portada" id="portada">
+  <img class="p0" src="img/bola-5.webp" alt="">
+  <div class="p1">Una tarjeta para</div>
+  <div class="p2" data-nombre>Milena</div>
+  <div class="p3">🎁 Toca para abrir</div>
+</div>
+<button class="sonido" id="sonido" hidden aria-label="Silenciar música">🔊</button>
+<audio id="musica" src="villancico.mp3" loop preload="auto"></audio>
+<canvas id="brillos"></canvas>
+
+<main class="pagina">
+  <!-- 1. la sala se enciende, aparece el árbol y caen los regalos -->
+  <section class="escena e1">
+    <img class="poster" src="img/sala.webp" alt="">
+    <video id="sala" src="img/sala.mp4" poster="img/sala.webp" muted loop playsinline></video>
+    <div class="santa3d" id="santa3d"><video src="img/santa.webm" muted loop playsinline aria-label="Santa saludando"></video></div>
+    <div class="regalos1"><img src="img/regalo-1.webp" alt=""><img src="img/regalo-2.webp" alt=""><img src="img/regalo-3.webp" alt=""></div>
+    <div class="baja">Desliza<b>⌄</b></div>
+  </section>
+
+  <!-- 2. las medias con los nombres -->
+  <section class="escena e2 calida">
+    <div><div class="titulo rev">¡Feliz Navidad!</div>
+    <div class="sub rev d1">En casa ya está todo listo</div></div>
+    <div class="repisa">
+      <div class="medias">
+        <div class="media"><img src="img/media-2.webp" alt=""></div>
+        <div class="media yo"><img src="img/media-1.webp" alt=""></div>
+        <div class="media"><img src="img/media-3.webp" alt=""></div>
+      </div>
+    </div>
+    <div class="piso"><img src="img/regalo-2.webp" alt=""><img src="img/regalo-3.webp" alt=""><img src="img/regalo-1.webp" alt=""></div>
+  </section>
+
+  <!-- 3. el retrato entre bolas que bajan -->
+  <section class="escena e3 calida">
+    <div class="colgantes" id="colgantes"></div>
+    <div class="retrato"><img id="retrato" src="retratos/milena.webp" alt=""></div>
+    <div class="para rev d2" id="para">Para mi hija</div>
+    <div class="nombre rev d3" data-nombre>Milena</div>
+    <p class="msg rev d4" id="msg"></p>
+    <div class="cierre">
+      <div class="firma">
+        <div class="pre rev d5" id="pre"></div>
+        <div class="nom">Álvaro D. y Luz P.</div>
+        <button class="boton rev d6" id="guardar">Guardar mi tarjeta</button>
+      </div>
+      <div class="papas rev d5" id="papas"><video src="papas-saluda-2.webm" muted loop playsinline aria-label="Álvaro y Luz saludando"></video></div>
+    </div>
+    <a class="innube" href="https://innube.online/invitaciones/" target="_blank" rel="noopener">Hecha por <img src="innube.svg" alt="Innube"></a>
+    <div class="credito">Música: “Jingle Bells”, Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
+  </section>
+</main>
+
+<script>
+/* ===== Hijos de Álvaro: ?oscar, ?milena, ?erika, ?yenny, ?andrea ===== */
+const MSG='Que esta Navidad la pases rodeado de la gente que quieres, con salud y alegría. Te deseamos un año nuevo lleno de cosas buenas. ¡Te queremos mucho!';
+const MSG_A=MSG.replace('rodeado','rodeada');
+const PERSONAS={
+  oscar:  {nombre:'Óscar Iván', corto:'Óscar', para:'Para mi hijo', msg:MSG},
+  milena: {nombre:'Milena',     para:'Para mi hija', msg:MSG_A},
+  erika:  {nombre:'Érika',      para:'Para mi hija', msg:MSG_A},
+  yenny:  {nombre:'Yenny',      para:'Para mi hija', msg:MSG_A},
+  andrea: {nombre:'Andrea',     para:'Para mi hija', msg:MSG_A},
+};
+const PRE='Con todo nuestro amor, tu papá y Luz';
+const clave=(location.search.slice(1).split('&')[0]||'').toLowerCase();
+const yo=PERSONAS[clave]||PERSONAS.milena, slug=PERSONAS[clave]?clave:'milena';
+document.querySelectorAll('[data-nombre]').forEach(e=>e.textContent=yo.nombre);
+document.querySelectorAll('[data-nombre-corto]').forEach(e=>e.textContent=yo.corto||yo.nombre);
+document.getElementById('para').textContent=yo.para;
+document.getElementById('msg').textContent=yo.msg;
+document.getElementById('pre').textContent=PRE;
+const ret=document.getElementById('retrato');ret.src=`retratos/${slug}.webp`;ret.alt=yo.nombre;
+document.title=`Feliz Navidad, ${yo.nombre} · Álvaro D. y Luz P.`;
+
+
+/* bolas que bajan colgadas alrededor del retrato: [x%, largo del hilo (svh), bola, ancho px] */
+const COLG=[[9,5,1,44],[23,10,4,38],[38,3,2,32],[62,3,6,34],[77,9,5,40],[91,4,3,44]];
+const colg=document.getElementById('colgantes');
+colg.innerHTML='<img class="guirnalda" src="img/guirnalda.webp" alt="">';
+COLG.forEach(([x,h,n,w],i)=>{const d=document.createElement('div');d.className='cuelga';d.style.left=`calc(${x}% - ${w/2}px)`;d.style.width=w+'px';
+  d.style.setProperty('--t',(.6+i*.18).toFixed(2)+'s');d.style.setProperty('--m',(2.8+Math.random()*1.5).toFixed(2)+'s');
+  d.innerHTML=`<i style="height:${h}svh"></i><img src="img/bola-${n}.webp" alt="">`;colg.appendChild(d)});
+
+const portada=document.getElementById('portada'),musica=document.getElementById('musica'),sonido=document.getElementById('sonido');
+if(/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)||/iPhone|iPad/.test(navigator.userAgent))
+{document.getElementById('papas').innerHTML='<img src="papas-saluda-2.webp" alt="Álvaro y Luz saludando">';document.getElementById('santa3d').innerHTML='<img src="img/santa-anim.webp" alt="Santa saludando">';}
+const vista=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ve');
+  e.target.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));vista.unobserve(e.target)}}),{threshold:.3});
+function abrir(conMusica){
+  portada.classList.add('fuera');document.body.classList.remove('cerrada');document.body.classList.add('abierta');
+  sonido.hidden=false;scrollTo(0,0);document.querySelectorAll('.e1 video').forEach(v=>v.play().catch(()=>{}));
+  if(conMusica){musica.volume=0;musica.play().then(()=>{let v=0;const t=setInterval(()=>{v=Math.min(.6,v+.03);musica.volume=v;if(v>=.6)clearInterval(t)},120)}).catch(()=>{})}
+  setTimeout(()=>document.querySelectorAll('.e2,.e3').forEach(e=>vista.observe(e)),1200);
+}
+portada.addEventListener('click',()=>abrir(true));
+sonido.addEventListener('click',()=>{musica.muted=!musica.muted;sonido.textContent=musica.muted?'🔇':'🔊'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musica.pause();else if(document.body.classList.contains('abierta')&&!musica.muted)musica.play().catch(()=>{})});
+
+// ===== Guardar mi tarjeta: JPG 1080x1920 =====
+const cargar=src=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src});
+async function crearImagen(){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  await Promise.all(['120px "Great Vibes"','80px "Mrs Saint Delafield"','600 34px Lora','italic 600 32px Lora'].map(f=>document.fonts.load(f)));
+  x.fillStyle='#fbf4e8';x.fillRect(0,0,W,H);
+  // la sala arriba, con el árbol y los regalos
+  const s=await cargar('img/sala.webp'),sh=s.height*W/s.width,SY=sh*.30,SH=720;x.drawImage(s,0,SY*s.height/sh,s.width,SH*s.height/sh,0,0,W,SH);
+  const deg=x.createLinearGradient(0,SH-90,0,SH);deg.addColorStop(0,'rgba(251,244,232,0)');deg.addColorStop(1,'#fbf4e8');x.fillStyle=deg;x.fillRect(0,SH-90,W,90);
+  // retrato sobre el borde
+  const r=await cargar(ret.src),rw=380,rh=r.height*rw/r.width;x.drawImage(r,W/2-rw/2,SH-rh*.62,rw,rh);
+  x.textAlign='center';let y=SH+rh*.38+110;
+  x.fillStyle='#a3232f';x.font='110px "Great Vibes"';x.fillText('¡Feliz Navidad!',W/2,y);
+  y+=66;x.fillStyle='#b8902f';x.font='600 30px Lora';if('letterSpacing' in x)x.letterSpacing='7px';x.fillText(yo.para.toUpperCase(),W/2,y);if('letterSpacing' in x)x.letterSpacing='0px';
+  y+=118;x.fillStyle='#7a1f2e';x.font='120px "Great Vibes"';x.fillText(yo.nombre,W/2,y);
+  y+=72;x.fillStyle='#4a3326';x.font='600 34px Lora';
+  let l='';for(const w of yo.msg.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W*.84&&l){x.fillText(l,W/2,y);y+=52;l=w}else l=t}if(l)x.fillText(l,W/2,y);
+  const p=await cargar('papas-saluda-2.webp'),ph=H-y-60,pw=p.width*ph/p.height;x.drawImage(p,W-pw-40,H-ph-20,pw,ph);
+  const fx=(W-pw-40)/2+10;x.fillStyle='#7a1f2e';x.font='italic 600 30px Lora';x.fillText('Con todo nuestro amor,',fx,H-250);x.fillText('tu papá y Luz',fx,H-208);
+  x.font='80px "Mrs Saint Delafield"';x.fillText('Álvaro D.',fx,H-120);x.fillText('y Luz P.',fx+40,H-45);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
+}
+document.getElementById('guardar').addEventListener('click',async e=>{
+  const b=e.currentTarget,txt=b.textContent;b.textContent='Preparando…';b.disabled=true;
+  try{const blob=await crearImagen();const nombre=`tarjeta-navidad-${slug}.jpg`;const file=new File([blob],nombre,{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad/i.test(navigator.userAgent))await navigator.share({files:[file],title:'¡Feliz Navidad!'}).catch(()=>{});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  }catch(err){console.error(err);alert('No se pudo crear la imagen. Intenta de nuevo.')}
+  b.textContent=txt;b.disabled=false;
+});
+
+// destellos dorados suaves
+const cv=document.getElementById('brillos'),cx=cv.getContext('2d');let CW,CH;const pts=[];
+function tam(){CW=cv.width=cv.clientWidth*devicePixelRatio;CH=cv.height=cv.clientHeight*devicePixelRatio}tam();addEventListener('resize',tam);
+for(let i=0;i<26;i++)pts.push({x:Math.random(),y:Math.random(),v:.0003+Math.random()*.0007,r:1+Math.random()*2,f:Math.random()*6});
+(function anima(t){cx.clearRect(0,0,CW,CH);
+  for(const q of pts){q.y+=q.v;if(q.y>1.02){q.y=-.02;q.x=Math.random()}
+    const al=.3+.35*Math.sin(t/500+q.f);cx.fillStyle=`rgba(222,180,90,${al})`;
+    cx.beginPath();cx.arc((q.x+Math.sin(t/1600+q.f)*.012)*CW,q.y*CH,q.r*devicePixelRatio,0,7);cx.fill()}
+  requestAnimationFrame(anima)})(0);
+</script>
+</body>
+</html>

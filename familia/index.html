@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎄 Una tarjeta de Navidad de Álvaro y Luz</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎄 Una tarjeta de Navidad de Álvaro y Luz">
+<meta property="og:description" content="Ábrela: tiene una sorpresa para ti 🎁">
+<meta property="og:image" content="https://feliznavidad2026.innube.online/familia/vista-previa.jpg">
+<meta property="og:image:secure_url" content="https://feliznavidad2026.innube.online/familia/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¡Feliz Navidad! Una tarjeta de Álvaro y Luz">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://feliznavidad2026.innube.online/familia/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>body{margin:0;height:100svh;display:grid;place-items:center;background:#fbf3e6;color:#7a1f2e;font:600 16px Georgia,serif}</style>
+<script>
+/* cada persona abre el diseño que le corresponde: ?caren → papel, ?milena → dorada */
+const DISENO={caren:'papel',sara:'papel',daniel:'papel',oscar:'dorada',milena:'dorada',erika:'dorada',yenny:'dorada',andrea:'dorada'};
+const q=location.search.slice(1).split('&')[0].toLowerCase();
+location.replace((DISENO[q]||'papel')+'/'+location.search);
+</script>
+</head>
+<body>Abriendo tu tarjeta… 🎁</body>
+</html>
