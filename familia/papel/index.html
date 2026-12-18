@@ -66,7 +66,7 @@ body.cerrada{overflow:hidden;height:100svh}
 .titulo{font:6.4svh/1.1 'Great Vibes',cursive;color:var(--rojo);margin-top:6px}
 .para{margin-top:.6svh;font:600 max(11px,1.35svh) Lora;letter-spacing:.28em;text-transform:uppercase;color:var(--oro)}
 .nombre{font:7.6svh/1.2 'Great Vibes',cursive;color:var(--vino);padding:0 10px}
-.msg{font:600 min(5vw,2.25svh)/1.55 Lora;color:var(--verde);max-width:min(400px,92%)}
+.msg{font:600 min(4.7vw,2.15svh)/1.5 Lora;color:var(--verde);max-width:min(400px,92%)}
 .cierre{display:grid;grid-template-columns:1fr auto;align-items:end;width:100%;max-width:440px;margin-top:2svh}
 .firma{text-align:center;padding-bottom:6px}
 .papas{height:25svh}
@@ -198,14 +198,17 @@ const PERSONAS={
   caren: {nombre:'Caren', para:'Para nuestra hija'},
   sara:  {nombre:'Sara',  para:'Para nuestra hija'},
   daniel:{nombre:'Daniel',para:'Para nuestro hijo'},
+  yennyrodas:{nombre:'Yenny',para:'Para nuestra querida amiga',pre:'Con mucho cariño,',
+    msg:'Gracias por tantos años de amistad. Te deseamos salud y alegría. ¡Un abrazo!'},
 };
 const PRE='Con todo nuestro amor, tus papás';
 const clave=(location.search.slice(1).split('&')[0]||'').toLowerCase();
 const yo=PERSONAS[clave]||PERSONAS.sara, slug=PERSONAS[clave]?clave:'sara';
 document.querySelectorAll('[data-nombre]').forEach(e=>e.textContent=yo.nombre);
 document.getElementById('para').textContent=yo.para;
-document.getElementById('msg').textContent=MSG;
-document.getElementById('pre').textContent=PRE;
+const MI_MSG=yo.msg||MSG, MI_PRE=yo.pre||PRE;
+document.getElementById('msg').textContent=MI_MSG;
+document.getElementById('pre').textContent=MI_PRE;
 const ret=document.getElementById('retrato');ret.src=`retratos/${slug}.webp`;ret.alt=yo.nombre;
 document.title=`Feliz Navidad, ${yo.nombre} · Álvaro D. y Luz P.`;
 
@@ -261,8 +264,8 @@ async function crearImagen(){
   y+=70;x.fillStyle='#b8902f';x.font='600 30px Lora';if('letterSpacing' in x)x.letterSpacing='7px';x.fillText(yo.para.toUpperCase(),W/2,y);if('letterSpacing' in x)x.letterSpacing='0px';
   y+=115;x.fillStyle='#7a1f2e';x.font='130px "Great Vibes"';x.fillText(yo.nombre,W/2,y);
   y+=75;x.fillStyle='#2d5a43';x.font='600 36px Lora';
-  let l='';for(const w of MSG.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W*.8&&l){x.fillText(l,W/2,y);y+=54;l=w}else l=t}if(l)x.fillText(l,W/2,y);
-  y+=80;x.fillStyle='#7a1f2e';x.font='italic 600 32px Lora';x.fillText(PRE,W*.42,y);
+  let l='';for(const w of MI_MSG.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W*.8&&l){x.fillText(l,W/2,y);y+=54;l=w}else l=t}if(l)x.fillText(l,W/2,y);
+  y+=80;x.fillStyle='#7a1f2e';x.font='italic 600 32px Lora';x.fillText(MI_PRE,W*.42,y);
   y+=95;x.font='92px "Mrs Saint Delafield"';x.fillText('Álvaro D. y Luz P.',W*.42,y);
   return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
 }

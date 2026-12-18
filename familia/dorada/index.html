@@ -205,6 +205,8 @@ const PERSONAS={
   erika:  {nombre:'Érika',      para:'Para mi hija', msg:MSG_A},
   yenny:  {nombre:'Yenny',      para:'Para mi hija', msg:MSG_A},
   andrea: {nombre:'Andrea',     para:'Para mi hija', msg:MSG_A},
+  jhonatan:{nombre:'Jhonatan',  para:'Con cariño para', pre:'Con mucho cariño,',
+    msg:'Te deseamos una Navidad tranquila y un año nuevo con salud y alegría. ¡Un abrazo!'},
 };
 const PRE='Con todo nuestro amor, tu papá y Luz';
 const clave=(location.search.slice(1).split('&')[0]||'').toLowerCase();
@@ -213,7 +215,7 @@ document.querySelectorAll('[data-nombre]').forEach(e=>e.textContent=yo.nombre);
 document.querySelectorAll('[data-nombre-corto]').forEach(e=>e.textContent=yo.corto||yo.nombre);
 document.getElementById('para').textContent=yo.para;
 document.getElementById('msg').textContent=yo.msg;
-document.getElementById('pre').textContent=PRE;
+document.getElementById('pre').textContent=yo.pre||PRE;
 const ret=document.getElementById('retrato');ret.src=`retratos/${slug}.webp`;ret.alt=yo.nombre;
 document.title=`Feliz Navidad, ${yo.nombre} · Álvaro D. y Luz P.`;
 
@@ -259,7 +261,7 @@ async function crearImagen(){
   y+=72;x.fillStyle='#4a3326';x.font='600 34px Lora';
   let l='';for(const w of yo.msg.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W*.84&&l){x.fillText(l,W/2,y);y+=52;l=w}else l=t}if(l)x.fillText(l,W/2,y);
   const p=await cargar('papas-saluda-2.webp'),ph=H-y-60,pw=p.width*ph/p.height;x.drawImage(p,W-pw-40,H-ph-20,pw,ph);
-  const fx=(W-pw-40)/2+10;x.fillStyle='#7a1f2e';x.font='italic 600 30px Lora';x.fillText('Con todo nuestro amor,',fx,H-250);x.fillText('tu papá y Luz',fx,H-208);
+  const fx=(W-pw-40)/2+10;x.fillStyle='#7a1f2e';x.font='italic 600 30px Lora';const pr=(yo.pre||PRE).split(', ');x.fillText(pr[0]+(pr[1]?',':''),fx,H-250);if(pr[1])x.fillText(pr[1],fx,H-208);
   x.font='80px "Mrs Saint Delafield"';x.fillText('Álvaro D.',fx,H-120);x.fillText('y Luz P.',fx+40,H-45);
   return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
 }
