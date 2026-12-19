@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz Navidad · Álvaro D. y Luz P.</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎄 Una tarjeta de Navidad de Álvaro y Luz">
+<meta property="og:description" content="Ábrela: tiene una sorpresa para ti 🎁">
+<meta property="og:image" content="https://feliznavidad2026.innube.online/familia/vista-previa.jpg">
+<meta property="og:image:secure_url" content="https://feliznavidad2026.innube.online/familia/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¡Feliz Navidad! Una tarjeta de Álvaro y Luz">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://feliznavidad2026.innube.online/familia/bola/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="image" href="img/arbol.webp">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@600&text=Innube&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--crema:#fbf1e1;--oro:#f1d08a;--oro2:#c99a45;--rojo:#9c1b22}
+html,body{background:#0d140c;overflow-x:clip}
+body{font-family:Lora,serif;color:var(--crema);text-align:center;overflow-x:clip}
+body.cerrada{overflow:hidden;height:100svh}
+.pagina{position:relative;max-width:460px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.5)}
+
+/* el árbol queda fijo detrás; al deslizar se desenfoca como un cambio de foco */
+.fondo-fijo{position:fixed;top:0;left:50%;translate:-50% 0;width:min(100%,460px);height:100svh;overflow:hidden;z-index:0}
+.fondo-fijo video{width:100%;height:100%;object-fit:cover;transform:scale(1.06);filter:blur(calc(var(--p,0) * 9px)) brightness(calc(1 - var(--p,0) * .42))}
+.abierta .fondo-fijo{animation:aclara 2.4s ease-out}
+@keyframes aclara{from{filter:brightness(.3)}}
+
+/* ---------- entrada: la bola baja de la rama ---------- */
+.intro{position:relative;height:100svh;z-index:2;overflow-x:clip}
+.rama{position:absolute;left:-14%;width:128%;top:-3svh;z-index:3;filter:brightness(.82) drop-shadow(0 8px 8px rgba(0,0,0,.45));pointer-events:none}
+.bola{--bw:min(74vw,340px,40svh);position:absolute;left:50%;top:max(0px,calc(50svh - var(--bw) * 1.262));width:var(--bw);translate:-50% 0;transform-origin:50% 0;z-index:2;opacity:0;transform:translateY(-60svh)}
+.bola::before{content:"";position:absolute;left:50%;bottom:99.5%;width:1.5px;height:70svh;translate:-50% 0;background:linear-gradient(90deg,#8a6a2a,#e8c877,#8a6a2a)}
+.bola>img{width:100%;display:block;filter:drop-shadow(0 18px 20px rgba(0,0,0,.55))}
+.abierta .bola{animation:cuelga 2.2s .9s cubic-bezier(.3,1.2,.5,1) forwards,columpio 5s 3.1s ease-in-out infinite}
+@keyframes cuelga{to{opacity:1;transform:none}}
+@keyframes columpio{0%,100%{rotate:-2.4deg}50%{rotate:2.4deg}}
+.en-bola{position:absolute;left:16%;right:16%;top:71.6%;translate:0 -50%;opacity:0}
+.abierta .en-bola{animation:sube 1.4s 3s cubic-bezier(.2,1,.3,1) forwards}
+.en-bola .para{font:600 calc(var(--bw) * .036) Lora;letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.en-bola .nombre{font:calc(var(--bw) * .135)/1.05 'Great Vibes',cursive;color:#f6dc9a;text-shadow:0 2px 8px rgba(60,0,0,.6),0 0 14px rgba(255,210,120,.25);margin-top:.4em}
+.baja-w{position:absolute;left:0;right:0;bottom:3svh;z-index:4;opacity:calc(1 - var(--p,0) * 5)}
+.baja{display:inline-block;background:rgba(251,241,225,.92);color:var(--rojo);font:600 12px Lora;padding:6px 14px 4px;border-radius:999px;opacity:0;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.baja b{display:block;font-size:16px;line-height:.8;animation:rebota 1.4s ease-in-out infinite}
+.abierta .baja{animation:sube 1s 4.4s forwards}
+@keyframes rebota{50%{transform:translateY(4px)}}
+
+/* ---------- mensaje y firma sobre el árbol desenfocado ---------- */
+.contenido{position:relative;z-index:3;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:5svh 18px 50px}
+.contenido .t1{font:min(13vw,7svh)/1.1 'Great Vibes',cursive;color:var(--oro);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.contenido .t2{margin-top:.6svh;font:600 max(11px,1.35svh) Lora;letter-spacing:.24em;text-transform:uppercase;color:var(--crema);opacity:.9}
+.raya{display:flex;align-items:center;justify-content:center;gap:10px;margin:2.4svh auto 0;color:var(--oro);font-size:13px}
+.raya span{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+.raya span:last-child{transform:scaleX(-1)}
+.msg{margin:2.4svh auto 0;font:600 min(4.7vw,2.25svh)/1.6 Lora;color:#fbf1e1;max-width:min(400px,94%);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cierre{display:flex;flex-direction:column;align-items:center;width:100%;max-width:440px}
+.firma{min-width:0}
+.firma .pre{font:italic 600 max(12.5px,1.55svh)/1.4 Lora;color:var(--oro)}
+.firma .nom{font:min(7.6vw,4.2svh)/1.4 'Mrs Saint Delafield',cursive;color:var(--crema);display:inline-block;padding:2px 10px 0;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.ve .firma .nom{animation:escribe 2.6s 3s steps(40) forwards}
+@keyframes escribe{to{clip-path:inset(0 0 0 0)}}
+.boton{margin-top:1.4svh;background:var(--oro);color:var(--rojo);border:0;border-radius:999px;padding:9px 18px;font:600 13px Lora;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);cursor:pointer}
+.papas{height:min(31svh,64vw);margin-top:1svh}
+.papas video,.papas img{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.innube{position:absolute;left:0;right:0;bottom:17px;font:500 11px Lora;color:rgba(251,241,225,.7);letter-spacing:.04em}
+.innube a{color:var(--oro);font:600 11.5px Poppins,sans-serif;letter-spacing:.02em;text-decoration:none}
+.credito{position:absolute;left:0;right:0;bottom:4px;font-size:7.5px;color:rgba(251,241,225,.5)}
+
+.rev{opacity:0;transform:translateY(16px)}
+.ve .rev{animation:sube 1.1s cubic-bezier(.2,1,.3,1) forwards}
+@keyframes sube{to{opacity:1;transform:none}}
+.d1{animation-delay:.3s!important}.d2{animation-delay:.7s!important}.d3{animation-delay:1.4s!important}.d4{animation-delay:2.3s!important}.d6{animation-delay:5.8s!important}
+#brillos{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4}
+
+/* portada */
+.portada{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#0d140c url(img/arbol.webp) center/cover;transition:opacity .9s}
+.portada::before{content:"";position:absolute;inset:0;background:rgba(8,12,7,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.portada>*{position:relative}
+.portada .p0{width:110px;margin-bottom:4px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.portada .p1{font:600 14px Lora;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+.portada .p2{font:54px/1.3 'Great Vibes',cursive;color:var(--crema);padding:0 12px}
+.portada .p3{margin-top:16px;background:var(--oro);color:var(--rojo);border-radius:999px;padding:12px 26px;font:600 17px Lora;box-shadow:0 8px 22px -8px rgba(0,0,0,.6);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.06)}}
+.portada.fuera{opacity:0;pointer-events:none}
+.sonido{position:fixed;top:10px;right:max(10px,calc(50vw - 220px));z-index:15;width:36px;height:36px;border-radius:50%;border:0;background:rgba(251,241,225,.92);font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+@media (max-height:720px){.papas{height:min(27svh,58vw)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.fondo-fijo video{filter:none}}
+</style>
+</head>
+<body class="cerrada">
+<div class="portada" id="portada">
+  <img class="p0" src="img/bola.webp" alt="">
+  <div class="p1">Una tarjeta para</div>
+  <div class="p2" data-nombre>Alex Pinzón</div>
+  <div class="p3">🎁 Toca para abrir</div>
+</div>
+<button class="sonido" id="sonido" hidden aria-label="Silenciar música">🔊</button>
+<audio id="musica" src="villancico.mp3" loop preload="auto"></audio>
+<canvas id="brillos"></canvas>
+
+<div class="fondo-fijo"><video src="img/arbol.mp4" poster="img/arbol.webp" muted loop playsinline aria-label="Ramas del árbol de Navidad"></video></div>
+<main class="pagina">
+  <div class="intro">
+    <div class="bola">
+      <img src="img/bola.webp" alt="Bola de Navidad">
+      <div class="en-bola"><div class="para">Con cariño para</div><div class="nombre" data-nombre>Alex Pinzón</div></div>
+    </div>
+    <img class="rama" src="img/rama.webp" alt="">
+    <div class="baja-w"><div class="baja">Desliza<b>⌄</b></div></div>
+  </div>
+
+  <section class="contenido">
+    <div class="cab">
+      <div class="t1 rev d1">¡Feliz Navidad!</div>
+      <div class="t2 rev d1">y un próspero año nuevo</div>
+      <div class="raya rev d2"><span></span>✦<span></span></div>
+      <p class="msg rev d3" id="msg"></p>
+    </div>
+    <div class="cierre">
+      <div class="firma">
+        <div class="pre rev d4" id="pre"></div>
+        <div class="nom">Álvaro D. y Luz P.</div>
+      </div>
+      <div class="papas rev d4" id="papas"><video src="papas-saluda-2.webm" muted loop playsinline aria-label="Álvaro y Luz saludando"></video></div>
+      <button class="boton rev d6" id="guardar">Guardar mi tarjeta</button>
+    </div>
+    <p class="innube">Hecha con 🤍 por <a href="https://innube.online/invitaciones/" target="_blank" rel="noopener">Innube</a></p>
+    <div class="credito">Música: “Jingle Bells”, Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
+  </section>
+</main>
+
+<script>
+/* ===== Cuñados: ?alexpinzon ?josepinzon ?marinapinzon ?merypinzon ?yolandapinzon ?estelamateus ?marinamateus ===== */
+const MSG='Que esta Navidad tu casa se llene de alegría, buena comida y momentos en familia. ¡Un abrazo grande!';
+const PRE='Con cariño, tu hermana y tu cuñado';
+const PRE_M='Con cariño, tu cuñado y Luz';
+const PERSONAS={
+  alexpinzon:   {nombre:'Alex Pinzón'},
+  josepinzon:   {nombre:'José Pinzón'},
+  marinapinzon: {nombre:'Marina Pinzón'},
+  merypinzon:   {nombre:'Mery Pinzón'},
+  yolandapinzon:{nombre:'Yolanda Pinzón'},
+  estelamateus: {nombre:'Estela Mateus',pre:PRE_M},
+  marinamateus: {nombre:'Marina Mateus',pre:PRE_M},
+};
+const clave=(location.search.slice(1).split('&')[0]||'').toLowerCase();
+const yo=PERSONAS[clave]||PERSONAS.alexpinzon, slug=PERSONAS[clave]?clave:'alexpinzon';
+const MI_MSG=yo.msg||MSG, MI_PRE=yo.pre||PRE;
+document.querySelectorAll('[data-nombre]').forEach(e=>e.textContent=yo.nombre);
+document.getElementById('msg').textContent=MI_MSG;
+{const pr=MI_PRE.split(', ');const e=document.getElementById('pre');e.textContent=pr[0]+(pr[1]?',':'');if(pr[1]){e.append(document.createElement('br'),pr[1])}}
+document.title=`Feliz Navidad, ${yo.nombre} · Álvaro D. y Luz P.`;
+
+const portada=document.getElementById('portada'),musica=document.getElementById('musica'),sonido=document.getElementById('sonido');
+// iPhone/Safari no muestra video con transparencia: usar imágenes animadas
+if(/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)||/iPhone|iPad/.test(navigator.userAgent)){
+  document.getElementById('papas').innerHTML='<img src="papas-saluda-2.webp" alt="Álvaro y Luz saludando">';
+}
+function abrir(conMusica){
+  portada.classList.add('fuera');document.body.classList.remove('cerrada');document.body.classList.add('abierta');sonido.hidden=false;scrollTo(0,0);
+  document.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));
+  if(conMusica){musica.volume=0;musica.play().then(()=>{let v=0;const t=setInterval(()=>{v=Math.min(.6,v+.03);musica.volume=v;if(v>=.6)clearInterval(t)},120)}).catch(()=>{})}
+}
+portada.addEventListener('click',()=>abrir(true));
+// la parte final se anima cuando llega a la pantalla
+const vista=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ve');vista.unobserve(e.target)}}),{threshold:.55});
+vista.observe(document.querySelector('.contenido'));
+// el saludo acompaña el deslizamiento más despacio
+const raiz=document.documentElement;let pend=false;
+addEventListener('scroll',()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{raiz.style.setProperty('--y',Math.min(scrollY,innerHeight));raiz.style.setProperty('--p',Math.min(1,scrollY/innerHeight));pend=false})},{passive:true});
+sonido.addEventListener('click',()=>{musica.muted=!musica.muted;sonido.textContent=musica.muted?'🔇':'🔊'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musica.pause();else if(document.body.classList.contains('abierta')&&!musica.muted)musica.play().catch(()=>{})});
+
+/* nieve que cae y destellos dorados */
+const cv=document.getElementById('brillos'),cx=cv.getContext('2d');let CW,CH;const pts=[],nieve=[];
+function tam(){CW=cv.width=innerWidth*devicePixelRatio;CH=cv.height=innerHeight*devicePixelRatio}tam();addEventListener('resize',tam);
+const ancho=()=>Math.min(1,460/innerWidth);
+for(let i=0;i<20;i++)pts.push({x:.5+(Math.random()-.5)*ancho(),y:Math.random(),r:.8+Math.random()*1.6,f:Math.random()*6});
+for(let i=0;i<70;i++)nieve.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.0006+Math.random()*.0012,f:Math.random()*6});
+(function anima(t){cx.clearRect(0,0,CW,CH);const d=devicePixelRatio,w=ancho(),x0=(1-w)/2;
+  for(const q of pts){const al=Math.max(0,Math.sin(t/700+q.f));cx.fillStyle=`rgba(244,214,140,${al*.85})`;
+    cx.beginPath();cx.arc(q.x*CW,q.y*CH,q.r*d*(.6+al*.6),0,7);cx.fill()}
+  for(const n of nieve){n.y+=n.v*(n.r/2.2);if(n.y>1.02){n.y=-.02;n.x=Math.random()}
+    const px=(x0+(n.x+Math.sin(t/1800+n.f)*.015)*w)*CW;cx.fillStyle=`rgba(255,255,255,${.45+n.r/7})`;
+    cx.beginPath();cx.arc(px,n.y*CH,n.r*d,0,7);cx.fill()}
+  requestAnimationFrame(anima)})(0);
+// ===== Guardar mi tarjeta: JPG 1080x1920 =====
+const cargar=src=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src});
+async function crearImagen(){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  await Promise.all(['110px "Great Vibes"','80px "Mrs Saint Delafield"','600 34px Lora','italic 600 32px Lora'].map(f=>document.fonts.load(f)));
+  const af=await cargar('img/arbol.webp');x.drawImage(af,0,0,W,H);
+  x.filter='blur(14px)';x.globalAlpha=.9;x.drawImage(af,0,0,W,H);x.filter='none';x.globalAlpha=1;
+  x.fillStyle='rgba(12,18,10,.45)';x.fillRect(0,0,W,H);
+  for(let i=0;i<110;i++){const r=2+Math.random()*5;x.fillStyle=`rgba(255,255,255,${.35+r/16})`;x.beginPath();x.arc(Math.random()*W,Math.random()*H,r,0,7);x.fill()}
+  const bo=await cargar('img/bola.webp'),bw=600,bh=bo.height*bw/bo.width,by=-bh*.06;
+  const ra=await cargar('img/rama.webp'),rw=W*1.25,rh=ra.height*rw/ra.width;
+  x.drawImage(bo,(W-bw)/2,by,bw,bh);x.drawImage(ra,(W-rw)/2,-rh*.35,rw,rh);
+  const cyb=by+bh*.716;x.textAlign='center';
+  x.fillStyle='#f6dc9a';x.font='600 24px Lora';if('letterSpacing' in x)x.letterSpacing='5px';x.fillText('CON CARIÑO PARA',W/2,cyb-70);if('letterSpacing' in x)x.letterSpacing='0px';
+  x.font='92px "Great Vibes"';const [n1,...n2]=yo.nombre.split(' ');x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;x.fillText(n1,W/2,cyb+15);x.fillText(n2.join(' '),W/2,cyb+105);x.shadowBlur=0;
+  let y=by+bh+90;x.fillStyle='#fbf1e1';x.font='600 38px Lora';
+  let l='';for(const w of MI_MSG.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W*.82&&l){x.fillText(l,W/2,y);y+=58;l=w}else l=t}if(l)x.fillText(l,W/2,y);
+  y+=110;const pr=MI_PRE.split(', ');x.fillStyle='#f1d08a';x.font='italic 600 34px Lora';x.fillText(pr[0]+(pr[1]?',':''),W/2,y);if(pr[1]){y+=46;x.fillText(pr[1],W/2,y)}
+  y+=100;x.fillStyle='#fbf1e1';x.font='88px "Mrs Saint Delafield"';x.fillText('Álvaro D. y Luz P.',W/2,y);
+  const p=await cargar('papas-saluda-2.webp'),ph=Math.min(620,H-y-70),pw=p.width*ph/p.height;x.drawImage(p,(W-pw)/2,H-ph-50,pw,ph);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
+}
+document.getElementById('guardar').addEventListener('click',async e=>{
+  const b=e.currentTarget,txt=b.textContent;b.textContent='Preparando…';b.disabled=true;
+  try{const blob=await crearImagen();const nombre=`tarjeta-navidad-${slug}.jpg`;const file=new File([blob],nombre,{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad/i.test(navigator.userAgent))await navigator.share({files:[file],title:'¡Feliz Navidad!'}).catch(()=>{});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  }catch(err){console.error(err);alert('No se pudo crear la imagen. Intenta de nuevo.')}
+  b.textContent=txt;b.disabled=false;
+});
+</script>
+</body>
+</html>
