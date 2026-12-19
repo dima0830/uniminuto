@@ -44,13 +44,14 @@ body.cerrada{overflow:hidden;height:100svh}
 .abierta .arbol img{animation:titila 2.2s 3.8s ease-in-out infinite}
 @keyframes crece{to{transform:scale(1)}}
 @keyframes titila{0%,100%{filter:drop-shadow(0 12px 14px rgba(0,0,0,.35)) brightness(1)}50%{filter:drop-shadow(0 0 22px rgba(255,214,120,.85)) brightness(1.12)}}
-/* Santa entra caminando, se detiene, se ríe y saluda */
-.santa3d{position:absolute;right:-1%;bottom:5svh;height:41svh;width:calc(41svh * 424 / 640);z-index:3;opacity:0;transform:translateX(115%)}
+/* Santa aparece junto al árbol con un destello dorado y saluda */
+.santa3d{position:absolute;right:3%;bottom:5svh;height:41svh;width:calc(41svh * 424 / 640);z-index:3;opacity:0;transform-origin:50% 100%}
+.santa3d::before{content:'';position:absolute;left:50%;top:45%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95) 0%,rgba(255,214,120,.55) 30%,rgba(255,214,120,0) 68%);opacity:0;scale:.2;z-index:-1;pointer-events:none}
+.abierta .santa3d::before{animation:destello 1.9s 2.9s ease-out forwards}
+@keyframes destello{0%{opacity:0;scale:.2}35%{opacity:1;scale:1}100%{opacity:0;scale:1.5}}
 .santa3d video,.santa3d img{height:100%;width:auto;display:block;filter:drop-shadow(0 14px 10px rgba(30,15,5,.45))}
-.abierta .santa3d{animation:entra-santa 2.4s 3s cubic-bezier(.25,.7,.35,1) forwards}
-.abierta .santa3d video,.abierta .santa3d img{animation:pasos .4s 3s 6 ease-in-out}
-@keyframes entra-santa{0%{opacity:1;transform:translateX(115%)}100%{opacity:1;transform:none}}
-@keyframes pasos{50%{transform:translateY(-10px) rotate(-2deg)}}
+.abierta .santa3d{animation:aparece-santa 1.5s 3.2s cubic-bezier(.2,.9,.3,1.12) forwards}
+@keyframes aparece-santa{0%{opacity:0;transform:translateY(5%) scale(.86);filter:brightness(2.4) blur(6px)}55%{opacity:1;filter:brightness(1.35) blur(0)}100%{opacity:1;transform:none;filter:none}}
 .regalos1{position:absolute;left:8%;bottom:11svh;display:flex;align-items:flex-end;gap:0;z-index:3}
 .regalos1 img{width:86px;display:block;opacity:0;transform:translateY(-60svh);filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
 .regalos1 img:nth-child(2){width:72px;margin-left:-14px}.regalos1 img:nth-child(3){width:78px;margin-left:-12px}
@@ -130,7 +131,13 @@ body.cerrada{overflow:hidden;height:100svh}
 
 /* ---------- portada ---------- */
 .portada{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--crema);transition:opacity .9s}
-.portada .p0{width:110px;margin-bottom:6px;transform-origin:50% 0;animation:mece 3s ease-in-out infinite}
+/* la bola cuelga de la guirnalda con un hilo dorado */
+.portada{overflow:hidden}
+.portada .p-guir{position:absolute;top:-1.5svh;left:50%;translate:-50% 0;width:min(max(118%,520px),640px);max-width:none;z-index:2;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);filter:drop-shadow(0 6px 8px rgba(60,30,10,.25))}
+.portada .p-bola{position:relative;width:110px;margin-bottom:6px;transform-origin:50% -40svh;animation:mece-p 4s ease-in-out infinite}
+.portada .p-bola::before{content:'';position:absolute;left:50%;bottom:calc(100% - 8px);width:2px;height:60svh;translate:-50% 0;background:linear-gradient(#b8893a,#e9c773 60%,#c9a14e)}
+.portada .p-bola img{width:100%;display:block;position:relative;filter:drop-shadow(0 8px 10px rgba(80,30,20,.3))}
+@keyframes mece-p{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
 .portada .p1{font:600 14px Lora;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
 .portada .p2{font:64px/1.3 'Great Vibes',cursive;color:var(--rojo);padding:0 12px}
 .portada .p3{margin-top:16px;background:var(--vino);color:#fff6ea;border-radius:999px;padding:12px 26px;font:600 17px Lora;box-shadow:0 8px 22px -8px rgba(122,31,46,.7);animation:late 1.6s ease-in-out infinite}
@@ -143,7 +150,8 @@ body.cerrada{overflow:hidden;height:100svh}
 </head>
 <body class="cerrada">
 <div class="portada" id="portada">
-  <img class="p0" src="img/bola-5.webp" alt="">
+  <img class="p-guir" src="img/guirnalda.webp" alt="">
+  <div class="p-bola"><img src="img/bola-5.webp" alt=""></div>
   <div class="p1">Una tarjeta para</div>
   <div class="p2" data-nombre>Milena</div>
   <div class="p3">🎁 Toca para abrir</div>
