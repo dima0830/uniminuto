@@ -45,6 +45,7 @@ body.cerrada{overflow:hidden;height:100svh}
 .en-bola{position:absolute;left:16%;right:16%;top:71.6%;translate:0 -50%;opacity:0}
 .abierta .en-bola{animation:sube 1.4s 3s cubic-bezier(.2,1,.3,1) forwards}
 .en-bola .para{font:600 calc(var(--bw) * .036) Lora;letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.en-bola .nombre.largo{font-size:calc(var(--bw) * .108)}
 .en-bola .nombre{font:calc(var(--bw) * .135)/1.05 'Great Vibes',cursive;color:#f6dc9a;text-shadow:0 2px 8px rgba(60,0,0,.6),0 0 14px rgba(255,210,120,.25);margin-top:.4em}
 .baja-w{position:absolute;left:0;right:0;bottom:3svh;z-index:4;opacity:calc(1 - var(--p,0) * 5)}
 .baja{display:inline-block;background:rgba(251,241,225,.92);color:var(--rojo);font:600 12px Lora;padding:6px 14px 4px;border-radius:999px;opacity:0;box-shadow:0 4px 12px rgba(0,0,0,.3)}
@@ -83,7 +84,11 @@ body.cerrada{overflow:hidden;height:100svh}
 .portada{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#0d140c url(img/arbol.webp) center/cover;transition:opacity .9s}
 .portada::before{content:"";position:absolute;inset:0;background:rgba(8,12,7,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .portada>*{position:relative}
-.portada .p0{width:110px;margin-bottom:4px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.portada .p-rama{position:absolute;top:-4svh;left:50%;width:min(max(130%,560px),620px);translate:-50% 0;filter:brightness(.8) drop-shadow(0 8px 8px rgba(0,0,0,.5));z-index:2;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.portada .p0{width:118px;margin-bottom:6px;transform-origin:50% 0;animation:columpio 5s ease-in-out infinite}
+.portada .p0 img{width:100%;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.portada .p0::before{content:"";position:absolute;left:50%;bottom:99.5%;width:1.5px;height:60svh;translate:-50% 0;background:linear-gradient(90deg,#8a6a2a,#e8c877,#8a6a2a)}
+.portada{overflow:hidden}
 .portada .p1{font:600 14px Lora;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
 .portada .p2{font:54px/1.3 'Great Vibes',cursive;color:var(--crema);padding:0 12px}
 .portada .p3{margin-top:16px;background:var(--oro);color:var(--rojo);border-radius:999px;padding:12px 26px;font:600 17px Lora;box-shadow:0 8px 22px -8px rgba(0,0,0,.6);animation:late 1.6s ease-in-out infinite}
@@ -96,7 +101,8 @@ body.cerrada{overflow:hidden;height:100svh}
 </head>
 <body class="cerrada">
 <div class="portada" id="portada">
-  <img class="p0" src="img/bola.webp" alt="">
+  <img class="p-rama" src="img/rama.webp" alt="">
+  <div class="p0"><img src="img/bola.webp" alt=""></div>
   <div class="p1">Una tarjeta para</div>
   <div class="p2" data-nombre>Alex Pinzón</div>
   <div class="p3">🎁 Toca para abrir</div>
@@ -141,6 +147,7 @@ body.cerrada{overflow:hidden;height:100svh}
 const MSG='Que esta Navidad tu casa se llene de alegría, buena comida y momentos en familia. ¡Un abrazo grande!';
 const PRE='Con cariño, tu hermana y tu cuñado';
 const PRE_M='Con cariño, tu cuñado y Luz';
+const MSG_S='Que esta Navidad llegue llena de alegría, salud y momentos bonitos en familia. ¡Un abrazo grande!', PRE_S='Con cariño,';
 const PERSONAS={
   alexpinzon:   {nombre:'Alex Pinzón'},
   josepinzon:   {nombre:'José Pinzón'},
@@ -149,11 +156,34 @@ const PERSONAS={
   yolandapinzon:{nombre:'Yolanda Pinzón'},
   estelamateus: {nombre:'Estela Mateus',pre:PRE_M},
   marinamateus: {nombre:'Marina Mateus',pre:PRE_M},
+  /* Sobrinos */
+  alexanderdiaz:{nombre:'Alexander Díaz',msg:MSG_S,pre:PRE_S},
+  carlosmorales:{nombre:'Carlos Alberto Morales',msg:MSG_S,pre:PRE_S},
+  cristiandiaz:{nombre:'Cristian Díaz',msg:MSG_S,pre:PRE_S},
+  dianamorales:{nombre:'Diana Morales',msg:MSG_S,pre:PRE_S},
+  diegocasas:{nombre:'Diego Casas',msg:MSG_S,pre:PRE_S},
+  diegomorales:{nombre:'Diego Morales',msg:MSG_S,pre:PRE_S},
+  fernandodiaz:{nombre:'Fernando Díaz',msg:MSG_S,pre:PRE_S},
+  henrydiaz:{nombre:'Henry Díaz',msg:MSG_S,pre:PRE_S},
+  javiermorales:{nombre:'Javier Morales',msg:MSG_S,pre:PRE_S},
+  jhonfredydiaz:{nombre:'Jhon Fredy Díaz',msg:MSG_S,pre:PRE_S},
+  jhonjairodiaz:{nombre:'Jhon Jairo Díaz',msg:MSG_S,pre:PRE_S},
+  jorgeluisdiaz:{nombre:'Jorge Luis Díaz',msg:MSG_S,pre:PRE_S},
+  juancarlosdiaz:{nombre:'Juan Carlos Díaz',msg:MSG_S,pre:PRE_S},
+  julianmorales:{nombre:'Julián Morales',msg:MSG_S,pre:PRE_S},
+  leidypardo:{nombre:'Leidy Pardo',msg:MSG_S,pre:PRE_S},
+  linadiaz:{nombre:'Lina Díaz',msg:MSG_S,pre:PRE_S},
+  victordiaz:{nombre:'Víctor Andrés Díaz',msg:MSG_S,pre:PRE_S},
+  vivianadiaz:{nombre:'Viviana Díaz',msg:MSG_S,pre:PRE_S},
+  wilsondiaz:{nombre:'Wilson Díaz',msg:MSG_S,pre:PRE_S},
+  wilsonpardo:{nombre:'Wilson Pardo',msg:MSG_S,pre:PRE_S},
 };
 const clave=(location.search.slice(1).split('&')[0]||'').toLowerCase();
 const yo=PERSONAS[clave]||PERSONAS.alexpinzon, slug=PERSONAS[clave]?clave:'alexpinzon';
 const MI_MSG=yo.msg||MSG, MI_PRE=yo.pre||PRE;
 document.querySelectorAll('[data-nombre]').forEach(e=>e.textContent=yo.nombre);
+const PARTES=yo.nombre.split(' '),N2=yo.l2||PARTES.pop(),N1=yo.l1||PARTES.join(' ');
+{const e=document.querySelector('.en-bola .nombre');e.textContent=N1;e.append(document.createElement('br'),N2);if(Math.max(N1.length,N2.length)>10)e.classList.add('largo')}
 document.getElementById('msg').textContent=MI_MSG;
 {const pr=MI_PRE.split(', ');const e=document.getElementById('pre');e.textContent=pr[0]+(pr[1]?',':'');if(pr[1]){e.append(document.createElement('br'),pr[1])}}
 document.title=`Feliz Navidad, ${yo.nombre} · Álvaro D. y Luz P.`;
@@ -205,7 +235,7 @@ async function crearImagen(){
   x.drawImage(bo,(W-bw)/2,by,bw,bh);x.drawImage(ra,(W-rw)/2,-rh*.35,rw,rh);
   const cyb=by+bh*.716;x.textAlign='center';
   x.fillStyle='#f6dc9a';x.font='600 24px Lora';if('letterSpacing' in x)x.letterSpacing='5px';x.fillText('CON CARIÑO PARA',W/2,cyb-70);if('letterSpacing' in x)x.letterSpacing='0px';
-  x.font='92px "Great Vibes"';const [n1,...n2]=yo.nombre.split(' ');x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;x.fillText(n1,W/2,cyb+15);x.fillText(n2.join(' '),W/2,cyb+105);x.shadowBlur=0;
+  x.font=(Math.max(N1.length,N2.length)>10?'76px':'92px')+' "Great Vibes"';const n1=N1,n2=[N2];x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;x.fillText(n1,W/2,cyb+15);x.fillText(n2.join(' '),W/2,cyb+105);x.shadowBlur=0;
   let y=by+bh+90;x.fillStyle='#fbf1e1';x.font='600 38px Lora';
   let l='';for(const w of MI_MSG.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W*.82&&l){x.fillText(l,W/2,y);y+=58;l=w}else l=t}if(l)x.fillText(l,W/2,y);
   y+=110;const pr=MI_PRE.split(', ');x.fillStyle='#f1d08a';x.font='italic 600 34px Lora';x.fillText(pr[0]+(pr[1]?',':''),W/2,y);if(pr[1]){y+=46;x.fillText(pr[1],W/2,y)}
