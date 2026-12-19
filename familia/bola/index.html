@@ -57,6 +57,8 @@ body.cerrada{overflow:hidden;height:100svh}
 .contenido{position:relative;z-index:3;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:5svh 18px 50px}
 .contenido .t1{font:min(13vw,7svh)/1.1 'Great Vibes',cursive;color:var(--oro);text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .contenido .t2{margin-top:.6svh;font:600 max(11px,1.35svh) Lora;letter-spacing:.24em;text-transform:uppercase;color:var(--crema);opacity:.9}
+.escudo{display:block;width:min(15svh,84px);margin:2.4svh auto 0;background:#fff;border-radius:50%;padding:2px;box-shadow:0 0 0 2px var(--oro),0 4px 12px rgba(0,0,0,.5)}
+.escudo[hidden]{display:none}
 .raya{display:flex;align-items:center;justify-content:center;gap:10px;margin:2.4svh auto 0;color:var(--oro);font-size:13px}
 .raya span{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
 .raya span:last-child{transform:scaleX(-1)}
@@ -128,6 +130,7 @@ body.cerrada{overflow:hidden;height:100svh}
       <div class="t2 rev d1">y un próspero año nuevo</div>
       <div class="raya rev d2"><span></span>✦<span></span></div>
       <p class="msg rev d3" id="msg"></p>
+      <img class="escudo rev d3" id="escudo" src="img/escudo-paz.png" alt="Escudo del Colegio Nuestra Señora de La Paz" hidden>
     </div>
     <div class="cierre">
       <div class="firma">
@@ -148,6 +151,7 @@ const MSG='Que esta Navidad tu casa se llene de alegría, buena comida y momento
 const PRE='Con cariño, tu hermana y tu cuñado';
 const PRE_M='Con cariño, tu cuñado y Luz';
 const MSG_S='Que esta Navidad llegue llena de alegría, salud y momentos bonitos en familia. ¡Un abrazo grande!', PRE_S='Con cariño,';
+const MSG_C='Que esta Navidad te traiga descanso, alegría y mucha paz. ¡Un abrazo grande!', PRE_C='Con cariño, tu compañero Álvaro y Luz';
 const PERSONAS={
   alexpinzon:   {nombre:'Alex Pinzón'},
   josepinzon:   {nombre:'José Pinzón'},
@@ -177,6 +181,14 @@ const PERSONAS={
   vivianadiaz:{nombre:'Viviana Díaz',msg:MSG_S,pre:PRE_S},
   wilsondiaz:{nombre:'Wilson Díaz',msg:MSG_S,pre:PRE_S},
   wilsonpardo:{nombre:'Wilson Pardo',msg:MSG_S,pre:PRE_S},
+  /* Compañeros del Colegio La Paz */
+  angelica:{nombre:'Prof. Angélica',l1:'Prof.',l2:'Angélica',msg:MSG_C,pre:PRE_C,escudo:1},
+  jorge:{nombre:'Prof. Jorge',l1:'Prof.',l2:'Jorge',msg:MSG_C,pre:PRE_C,escudo:1},
+  lisethcastillo:{nombre:'Prof. Liseth Castillo',l1:'Prof. Liseth',l2:'Castillo',msg:MSG_C,pre:PRE_C,escudo:1},
+  luzmarina:{nombre:'Prof. Luz Marina',l1:'Prof.',l2:'Luz Marina',msg:MSG_C,pre:PRE_C,escudo:1},
+  manuel:{nombre:'Prof. Manuel',l1:'Prof.',l2:'Manuel',msg:MSG_C,pre:PRE_C,escudo:1},
+  miguel:{nombre:'Prof. Miguel',l1:'Prof.',l2:'Miguel',msg:MSG_C,pre:PRE_C,escudo:1},
+  wilmermora:{nombre:'Prof. Wilmer Mora',l1:'Prof. Wilmer',l2:'Mora',msg:MSG_C,pre:PRE_C,escudo:1},
 };
 const clave=(location.search.slice(1).split('&')[0]||'').toLowerCase();
 const yo=PERSONAS[clave]||PERSONAS.alexpinzon, slug=PERSONAS[clave]?clave:'alexpinzon';
@@ -185,6 +197,7 @@ document.querySelectorAll('[data-nombre]').forEach(e=>e.textContent=yo.nombre);
 const PARTES=yo.nombre.split(' '),N2=yo.l2||PARTES.pop(),N1=yo.l1||PARTES.join(' ');
 {const e=document.querySelector('.en-bola .nombre');e.textContent=N1;e.append(document.createElement('br'),N2);if(Math.max(N1.length,N2.length)>10)e.classList.add('largo')}
 document.getElementById('msg').textContent=MI_MSG;
+if(yo.escudo)document.getElementById('escudo').hidden=false;
 {const pr=MI_PRE.split(', ');const e=document.getElementById('pre');e.textContent=pr[0]+(pr[1]?',':'');if(pr[1]){e.append(document.createElement('br'),pr[1])}}
 document.title=`Feliz Navidad, ${yo.nombre} · Álvaro D. y Luz P.`;
 
@@ -230,17 +243,18 @@ async function crearImagen(){
   x.filter='blur(14px)';x.globalAlpha=.9;x.drawImage(af,0,0,W,H);x.filter='none';x.globalAlpha=1;
   x.fillStyle='rgba(12,18,10,.45)';x.fillRect(0,0,W,H);
   for(let i=0;i<110;i++){const r=2+Math.random()*5;x.fillStyle=`rgba(255,255,255,${.35+r/16})`;x.beginPath();x.arc(Math.random()*W,Math.random()*H,r,0,7);x.fill()}
-  const bo=await cargar('img/bola.webp'),bw=600,bh=bo.height*bw/bo.width,by=-bh*.06;
+  const bo=await cargar('img/bola.webp'),bw=yo.escudo?470:600,bh=bo.height*bw/bo.width,by=-bh*.06;
   const ra=await cargar('img/rama.webp'),rw=W*1.25,rh=ra.height*rw/ra.width;
   x.drawImage(bo,(W-bw)/2,by,bw,bh);x.drawImage(ra,(W-rw)/2,-rh*.35,rw,rh);
   const cyb=by+bh*.716;x.textAlign='center';
-  x.fillStyle='#f6dc9a';x.font='600 24px Lora';if('letterSpacing' in x)x.letterSpacing='5px';x.fillText('CON CARIÑO PARA',W/2,cyb-70);if('letterSpacing' in x)x.letterSpacing='0px';
-  x.font=(Math.max(N1.length,N2.length)>10?'76px':'92px')+' "Great Vibes"';const n1=N1,n2=[N2];x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;x.fillText(n1,W/2,cyb+15);x.fillText(n2.join(' '),W/2,cyb+105);x.shadowBlur=0;
+  x.fillStyle='#f6dc9a';const k=bw/600;x.font=`600 ${24*k}px Lora`;if('letterSpacing' in x)x.letterSpacing=`${5*k}px`;x.fillText('CON CARIÑO PARA',W/2,cyb-70*k);if('letterSpacing' in x)x.letterSpacing='0px';
+  x.font=(Math.max(N1.length,N2.length)>10?76:92)*k+'px "Great Vibes"';const n1=N1,n2=[N2];x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;x.fillText(n1,W/2,cyb+15*k);x.fillText(n2.join(' '),W/2,cyb+105*k);x.shadowBlur=0;
   let y=by+bh+90;x.fillStyle='#fbf1e1';x.font='600 38px Lora';
   let l='';for(const w of MI_MSG.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W*.82&&l){x.fillText(l,W/2,y);y+=58;l=w}else l=t}if(l)x.fillText(l,W/2,y);
-  y+=110;const pr=MI_PRE.split(', ');x.fillStyle='#f1d08a';x.font='italic 600 34px Lora';x.fillText(pr[0]+(pr[1]?',':''),W/2,y);if(pr[1]){y+=46;x.fillText(pr[1],W/2,y)}
+  if(yo.escudo){const es=await cargar('img/escudo-paz.png'),ey=y+30;x.fillStyle='#f1d08a';x.beginPath();x.arc(W/2,ey+62,66,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(W/2,ey+62,62,0,7);x.fill();x.drawImage(es,W/2-60,ey+2,120,120);y+=120}
+  y+=yo.escudo?95:110;const pr=MI_PRE.split(', ');x.fillStyle='#f1d08a';x.font='italic 600 34px Lora';x.fillText(pr[0]+(pr[1]?',':''),W/2,y);if(pr[1]){y+=46;x.fillText(pr[1],W/2,y)}
   y+=100;x.fillStyle='#fbf1e1';x.font='88px "Mrs Saint Delafield"';x.fillText('Álvaro D. y Luz P.',W/2,y);
-  const p=await cargar('papas-saluda-2.webp'),ph=Math.min(620,H-y-70),pw=p.width*ph/p.height;x.drawImage(p,(W-pw)/2,H-ph-50,pw,ph);
+  const p=await cargar('papas-saluda-2.webp'),ph=Math.min(620,H-y-40),pw=p.width*ph/p.height;x.drawImage(p,(W-pw)/2,H-ph-25,pw,ph);
   return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
 }
 document.getElementById('guardar').addEventListener('click',async e=>{
